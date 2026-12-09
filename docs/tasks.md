@@ -1,7 +1,7 @@
 # Plano de Fatias Verticais — alcamargos-portfolio
 
 ## Estabilização e Rede de Segurança
-- [ ] Resolver `LAC-01`: tornar o acesso a `localStorage` defensivo em `App` e `ThemeService` (ou configurar storage mock no setup de testes Vitest) para que `npm run test -- --watch=false` passe 100% (`39/39`) sob Node 20 e Node 26+
+- [x] Resolver `LAC-01`: tornar o acesso a `localStorage` defensivo em `App` e `ThemeService` (ou configurar storage mock no setup de testes Vitest) para que `npm run test -- --watch=false` passe 100% (`39/39`) sob Node 20 e Node 26+
 - [ ] Resolver `LAC-05`: proteger a execução top-level em `scripts/generate-posts-index.js` com `if (require.main === module)` e adicionar testes de caracterização em `scripts/generate-posts-index.test.js` cobrindo validação de frontmatter, cálculo de `readingTime`, ordenação e geração de `articles.json`
 - [ ] Expandir testes de caracterização em `scripts/sync-devto.test.js` cobrindo `fetchWithRetry` (HTTP 429 com `retry-after`, retry de rede e falha persistente) e comportamento de `main()` sem `DEVTO_API_KEY`
 
