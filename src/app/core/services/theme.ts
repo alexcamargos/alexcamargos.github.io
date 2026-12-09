@@ -1,4 +1,5 @@
 import { Injectable, signal, effect } from '@angular/core';
+import { safeGetStorageItem, safeSetStorageItem } from '../utils/safe-storage';
 
 @Injectable({
   providedIn: 'root'
@@ -7,7 +8,7 @@ export class ThemeService {
   public darkModeSignal = signal<boolean>(false);
 
   constructor() {
-    const savedTheme = localStorage.getItem('theme');
+    const savedTheme = safeGetStorageItem('theme');
     if (savedTheme === 'dark' || (!savedTheme && window.matchMedia?.('(prefers-color-scheme: dark)')?.matches)) {
       this.darkModeSignal.set(true);
     } else {
@@ -26,10 +27,10 @@ export class ThemeService {
   private applyTheme(isDark: boolean): void {
     if (isDark) {
       document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
+      safeSetStorageItem('theme', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+      safeSetStorageItem('theme', 'light');
     }
   }
 }
