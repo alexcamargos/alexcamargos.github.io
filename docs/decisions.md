@@ -23,3 +23,9 @@
 - **Decisão:** Congelar esse comportamento como contrato intencional, mantendo o repositório Git como fonte única de verdade e permitindo revisão de rascunhos no Dev.to antes da publicação.
 - **Alternativas descartadas:** Pular artigos `published: false` ou respeitar URLs canônicas externas no sync do Dev.to.
 - **Consequência:** Comportamento caracterizado e travado em `scripts/sync-devto.test.js`.
+
+### 2026-12-09 — Abstração Defensiva de Web Storage (`LAC-01`)
+- **Contexto:** `App` e `ThemeService` acessavam `localStorage.getItem`/`setItem` diretamente, quebrando 8 testes unitários sob Node v26+ (Vitest/jsdom sem `--localstorage-file`) e expondo a SPA a exceções em navegadores com storage restrito.
+- **Decisão:** Centralizar leitura e escrita em `src/app/core/utils/safe-storage.ts` (`safeGetStorageItem` e `safeSetStorageItem`), retornando `null`/`false` quando o storage está ausente, incompleto ou lança erro.
+- **Alternativas descartadas:** Injetar mock global de `localStorage` apenas no setup de testes (mascararia o risco real em produção/SSR).
+- **Consequência:** Suíte SPA estabilizada em 44/44 testes passando (`exit 0`) tanto em Node 20 quanto em Node 26+, e proteção nativa em produção.
