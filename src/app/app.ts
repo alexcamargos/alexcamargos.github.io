@@ -5,6 +5,7 @@ import { RouterOutlet } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { HeaderComponent } from './components/header/header';
 import { FooterComponent } from './components/footer/footer';
+import { safeGetStorageItem, safeSetStorageItem } from './core/utils/safe-storage';
 
 @Component({
   selector: 'app-root',
@@ -21,7 +22,7 @@ export class App {
     this.translate.addLangs(['en', 'pt']);
     this.translate.setDefaultLang('en');
 
-    const savedLang = localStorage.getItem('lang');
+    const savedLang = safeGetStorageItem('lang');
     const initialLang = savedLang === 'pt' || savedLang === 'en' ? savedLang : 'en';
     this.translate.use(initialLang);
     this.document.documentElement.lang = initialLang;
@@ -30,7 +31,7 @@ export class App {
       .pipe(takeUntilDestroyed())
       .subscribe((event) => {
         this.document.documentElement.lang = event.lang;
-        localStorage.setItem('lang', event.lang);
+        safeSetStorageItem('lang', event.lang);
       });
   }
 }
