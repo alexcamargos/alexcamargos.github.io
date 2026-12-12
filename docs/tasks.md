@@ -6,6 +6,10 @@
 - [ ] Expandir testes de caracterização em `scripts/sync-devto.test.js` cobrindo `fetchWithRetry` (HTTP 429 com `retry-after`, retry de rede e falha persistente) e comportamento de `main()` sem `DEVTO_API_KEY`
 
 ## Evolução / Refatoração Guiada por Spec
+- [x] Refatorar o hero da Home com retrato, tipografia editorial, textos em PT/EN e CTAs acessíveis nos dois temas.
+- [x] Reenquadrar o retrato no hero de telas largas em paisagem e movê-lo para Sobre em retrato ou abaixo de 1024 px.
+- [x] Exibir um retrato por layout. Com foto no hero, Sobre mostra a biografia. Nos demais casos, Sobre exibe `sobre.png`.
+- [x] Corrigir os achados da validação visual no cabeçalho, na Home e no Blog.
 - [ ] Resolver `LAC-02`: filtrar `published: true` em `PostDetailComponent` (retornando `notFound` para rascunhos em `/blog/:slug`) e reagir a mudanças do signal `slug` via `effect()`, com testes unitários cobrindo rascunho e navegação entre slugs
-- [ ] Resolver `LAC-03`: internacionalizar textos fixos do módulo de Blog (`artigo`/`artigos`, `Curadoria`, `min de leitura`, `Sincronizado via Dev.to`, `URL Canônica`, contador `start–end de total`) em `pt.json`/`en.json` e propagar o locale ativo do `TranslateService` para `formatArticleDate`/`formatShortArticleDate`
+- [x] Resolver `LAC-03`: internacionalizar textos fixos do módulo de Blog (`artigo`/`artigos`, `Curadoria`, `min de leitura`, `Sincronizado via Dev.to`, `URL Canônica`, contador `start–end de total`) em `pt.json`/`en.json` e propagar o locale ativo do `TranslateService` para `formatArticleDate`/`formatShortArticleDate`
 - [ ] Adicionar script determinístico de lint/verificação de formatação em `package.json` e integrá-lo ao portão `VERIFY` em `AGENTS.md` e `.github/workflows/deploy.yml`
