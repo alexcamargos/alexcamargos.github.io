@@ -1,6 +1,6 @@
 ---
-title: "Otimizacao de Queries Analiticas para Grandes Volumes em SQL"
-description: "Tecnicas praticas para reducao de custo computacional em bancos relacionais e colunares."
+title: "Como otimizar consultas analíticas em SQL para grandes volumes"
+description: "Técnicas para reduzir o custo computacional em bancos de dados relacionais e colunares."
 date: "2026-10-28"
 published: true
 featured: true
@@ -9,17 +9,17 @@ canonical_url: "https://alcamargos.com/blog/otimizacao-queries-grandes-volumes"
 devto_id: null
 ---
 
-Consultas lentas em bancos de dados analíticos geram custos desnecessários e afetam a confiabilidade dos dashboards operacionais. A maioria dos gargalos reside no uso inadequado de partições, subconsultas correlacionadas e junções cartesianas implícitas.
+Consultas lentas encarecem a operação dos bancos analíticos e reduzem a confiabilidade dos painéis operacionais. A maioria dos gargalos vem do uso inadequado de partições, de subconsultas correlacionadas e de junções cartesianas implícitas.
 
-## Principios Fundamentais de Otimizacao
+## Onde reduzir o trabalho da consulta
 
-1. **Pushdown Predicate:** Filtre o máximo de linhas antes de efetuar operações de junção (*JOIN*).
-2. **Eliminacao de SELECT \*:** Leia exclusivamente as colunas necessárias para aproveitar os índices colunares.
-3. **Partition Pruning:** Estruture suas cláusulas `WHERE` com as chaves exatas de partição física.
+1. **Filtragem antecipada (*predicate pushdown*).** Aplique os filtros antes do `JOIN` para que o menor número possível de linhas chegue à junção.
+2. **Seleção de colunas.** Substitua `SELECT *` pela lista de colunas necessárias para aproveitar os índices colunares.
+3. **Eliminação de partições (*partition pruning*).** Use as chaves exatas de partição física nas cláusulas `WHERE`.
 
-## Exemplo de Refatoracao
+## Exemplo de refatoração
 
-Considere a consulta abaixo com varredura redundante da tabela de vendas:
+A primeira consulta repete uma subconsulta correlacionada e faz varreduras redundantes na tabela de vendas. A versão refatorada conta os pedidos antes da junção.
 
 ```sql
 -- Abordagem ineficiente com subselects repetitivos
@@ -39,4 +39,4 @@ LEFT JOIN order_counts oc ON c.id = oc.customer_id
 WHERE c.created_at >= '2026-01-01';
 ```
 
-A aplicação destas técnicas simples costuma reduzir o tempo de execução e a leitura de disco em mais de 60%.
+Essas técnicas costumam reduzir em mais de 60% tanto o tempo de execução quanto a leitura de disco.

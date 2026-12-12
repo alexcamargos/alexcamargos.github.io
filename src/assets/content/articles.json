@@ -43,8 +43,8 @@
   },
   {
     "slug": "otimizacao-queries-grandes-volumes",
-    "title": "Otimizacao de Queries Analiticas para Grandes Volumes em SQL",
-    "description": "Tecnicas praticas para reducao de custo computacional em bancos relacionais e colunares.",
+    "title": "Como otimizar consultas analíticas em SQL para grandes volumes",
+    "description": "Técnicas para reduzir o custo computacional em bancos de dados relacionais e colunares.",
     "date": "2026-10-28",
     "published": true,
     "featured": true,
@@ -60,7 +60,7 @@
     "cover_image": null,
     "readingTime": 1,
     "contentPath": "assets/content/articles/otimizacao-queries-grandes-volumes.md",
-    "excerpt": "Tecnicas praticas para reducao de custo computacional em bancos relacionais e colunares."
+    "excerpt": "Técnicas para reduzir o custo computacional em bancos de dados relacionais e colunares."
   },
   {
     "slug": "pipelines-dados-reativos-angular",
