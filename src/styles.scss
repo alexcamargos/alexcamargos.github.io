@@ -2,10 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --navbar-height: 4rem;
+    --bg-primary: #f8fafc;
+    --text-primary: #0f172a;
+    --accent-color: #0369a1;
+    --text-on-accent: #fff;
+}
+
+:root.dark {
+    --bg-primary: #0b1120;
+    --text-primary: #e2e8f0;
+    --accent-color: #38bdf8;
+    --text-on-accent: var(--bg-primary);
+}
+
 html {
     height: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: var(--navbar-height);
     font-family: 'Inter', sans-serif;
 }
 

@@ -9,9 +9,11 @@
     "HERO": {
         "TITLE_1": "Translating Data into",
         "TITLE_2": "Strategic Decisions",
-        "SUBTITLE": "Senior Business Intelligence Analyst | Data Engineer | Turning Data into Strategy",
+        "SUBTITLE": "DATA SCIENTIST | DATA ENGINEERING | BUSINESS INTELLIGENCE",
         "BTN_PROJECTS": "View Work",
-        "BTN_CV": "View CV"
+        "BTN_CV": "Download CV",
+        "CV_URL": "https://alcamargos.com/curriculo/assets/pdf/Alexsander-Lopes-Camargos-Resume-EN.pdf",
+        "PORTRAIT_ALT": "Black-and-white portrait of Alexsander Lopes Camargos looking to the right"
     },
     "FOOTER": {
         "BUILT_WITH": "Designed & Built by"

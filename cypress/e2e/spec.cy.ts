@@ -190,52 +190,41 @@ describe('Portfolio SPA - E2E Tests', () => {
     // ============================================================================
     describe('UI Interactivity - i18n Translation', () => {
         it('should change page content to Portuguese when clicking PT button', () => {
-            // Store English text first
-            cy.get('.text-5xl, .text-7xl').first().invoke('text').as('englishTitle');
-
-            // Click PT language button
-            cy.contains('button', 'PT').click();
-
-            // Wait for translation to apply
-            cy.wait(500);
-
-            // Verify key text changed to Portuguese
-            // Checking the hero title contains Portuguese text
-            cy.get('h1').invoke('text').should('match', /Decisões|Traduzindo/);
+            cy.contains('header button', /^PT$/).click();
+            cy.get('#hero h1').should('contain.text', 'Traduzindo Dados em')
+                .and('contain.text', 'Decisões Estratégicas.');
+            cy.get('#hero p').should(($subtitle) => {
+                expect($subtitle.text().trim())
+                    .to.equal('CIENTISTA DE DADOS | ENGENHARIA DE DADOS | BUSINESS INTELLIGENCE');
+            });
+            cy.contains('#hero a', 'Ver Projetos').should('be.visible');
+            cy.contains('#hero a[download]', 'Baixar CV').should('have.attr', 'href',
+                'https://alcamargos.com/curriculo/assets/pdf/Alexsander-Lopes-Camargos-Curriculo-PT.pdf');
         });
 
         it('should change page content to English when clicking EN button', () => {
-            // First switch to Portuguese
-            cy.contains('button', 'PT').click();
-            cy.wait(300);
-
-            // Then switch back to English
-            cy.contains('button', 'EN').click();
-            cy.wait(300);
-
-            // Verify text is in English
-            cy.get('h1').invoke('text').should('match', /Strategic|Translating/);
+            cy.contains('header button', /^PT$/).click();
+            cy.get('html').should('have.attr', 'lang', 'pt');
+            cy.contains('header button', /^EN$/).click();
+            cy.get('#hero h1').should('contain.text', 'Translating Data into')
+                .and('contain.text', 'Strategic Decisions.');
+            cy.get('#hero p').should(($subtitle) => {
+                expect($subtitle.text().trim())
+                    .to.equal('DATA SCIENTIST | DATA ENGINEERING | BUSINESS INTELLIGENCE');
+            });
+            cy.contains('#hero a', 'View Work').should('be.visible');
+            cy.contains('#hero a[download]', 'Download CV').should('have.attr', 'href',
+                'https://alcamargos.com/curriculo/assets/pdf/Alexsander-Lopes-Camargos-Resume-EN.pdf');
         });
 
         it('should translate the About section title', () => {
-            // In English, should be "The Strategist Behind the Code"
-            cy.get('#background h2, #about h2').first().invoke('text').should('match', /Strategist/);
+            cy.get('#about h2').should('contain.text', 'The Strategist Behind the Code');
 
             // Switch to Portuguese
             cy.contains('button', 'PT').click();
             cy.wait(500);
 
-            // Should now be "O Estrategista por trás do Código"
-            cy.get('#background h2, #about h2').first().should('contain.text', 'Estrategista');
-        });
-
-        it('should translate navigation buttons', () => {
-            // Switch to Portuguese
-            cy.contains('button', 'PT').click();
-            cy.wait(500);
-
-            // Check hero buttons contain Portuguese text
-            cy.get('button').invoke('text').should('match', /Ver Projetos|Ver Currículo/);
+            cy.get('#about h2').should('contain.text', 'O Estrategista por trás do Código');
         });
     });
 
@@ -243,21 +232,6 @@ describe('Portfolio SPA - E2E Tests', () => {
     // CRITICAL ELEMENTS - Profile Photo and Project Cards
     // ============================================================================
     describe('Critical Elements', () => {
-        it('should display the profile photo without being broken', () => {
-            // Scroll to the about section where the photo is
-            cy.get('#about').scrollIntoView();
-
-            // Find the profile image
-            cy.get('img[alt*="Camargos"], img[src*="profile"]')
-                .should('be.visible')
-                .and(($img) => {
-                    // Check that image has loaded (natural dimensions > 0)
-                    const img = $img[0] as HTMLImageElement;
-                    expect(img.naturalWidth, 'profile image has natural width').to.be.greaterThan(0);
-                    expect(img.naturalHeight, 'profile image has natural height').to.be.greaterThan(0);
-                });
-        });
-
         it('should render project cards (count > 0)', () => {
             // Scroll to projects section
             cy.get('#projects').scrollIntoView();
@@ -288,14 +262,83 @@ describe('Portfolio SPA - E2E Tests', () => {
             cy.get('#skills .grid > div').should('have.length.greaterThan', 0);
         });
 
-        it('should navigate to #projects when clicking Hero primary CTA and link CV CTA to resume page', () => {
-            cy.get('#hero a[href="https://alcamargos.com/curriculo/"]')
-                .should('be.visible')
-                .and('have.attr', 'target', '_blank');
-
-            cy.get('#hero button[fragment="projects"]').click();
+        it('should navigate to #projects when clicking the Hero primary CTA', () => {
+            cy.get('#hero a[href="/#projects"]').click();
             cy.url().should('include', '#projects');
         });
+    });
+
+    describe('Editorial Hero', () => {
+        it('should show the priority portrait flush with the left and bottom hero edges', () => {
+            cy.get('h1').should('have.length', 1);
+            cy.get('#hero h1').should('be.visible');
+            cy.get('#hero .accent-dot').should('have.text', '.');
+            cy.get('#hero svg').should('have.length', 3).each(($svg) => {
+                expect($svg).to.have.attr('aria-hidden', 'true');
+            });
+            cy.get('#hero img').should('be.visible')
+                .and('have.attr', 'fetchpriority', 'high');
+            cy.get('#hero img').should(($portrait) => {
+                const image = $portrait[0] as HTMLImageElement;
+                const hero = image.closest('#hero')!;
+                const title = hero.querySelector('h1')!;
+                const portraitBounds = image.getBoundingClientRect();
+                const heroBounds = hero.getBoundingClientRect();
+                expect(image.loading).to.equal('eager');
+                expect(image.currentSrc).to.match(/\/assets\/images\/hero-portrait\.png$/);
+                expect(image.naturalWidth).to.be.greaterThan(0);
+                expect(image.alt).to.include('Camargos');
+                expect(portraitBounds.left).to.be.closeTo(heroBounds.left, 1);
+                expect(portraitBounds.bottom).to.be.closeTo(heroBounds.bottom, 1);
+                expect(portraitBounds.width).to.be.greaterThan(heroBounds.width * 0.35);
+                expect(portraitBounds.right).to.be.lessThan(title.getBoundingClientRect().left);
+            });
+            cy.get('#hero').should('not.contain.text', 'analysis_pipeline.py');
+            cy.get('#about h2').should('be.visible');
+            cy.get('#about img').should('not.be.visible');
+        });
+
+        it('should fit the entire menu and language controls at 320 pixels', () => {
+            cy.viewport(320, 568);
+            cy.get('header button').filter(':visible').should(($controls) => {
+                for (const control of $controls) {
+                    const bounds = control.getBoundingClientRect();
+                    expect(bounds.right).to.be.at.most(control.ownerDocument.documentElement.clientWidth);
+                    expect(bounds.width).to.be.at.least(24);
+                    expect(bounds.height).to.be.at.least(24);
+                }
+            });
+        });
+
+        for (const [width, height] of [[320, 568], [820, 540], [1024, 1366]]) {
+            it(`should show the portrait in About and keep the primary action above the fold at ${width} × ${height}`, () => {
+                cy.viewport(width, height);
+                cy.contains('header button', /^PT$/).click();
+                cy.get('#hero h1').should('contain.text', 'Decisões Estratégicas.');
+                cy.contains('#hero a', 'Ver Projetos').should(($action) => {
+                    const action = $action[0];
+                    const { ownerDocument } = action;
+                    expect(action.getBoundingClientRect().bottom)
+                        .to.be.lessThan(ownerDocument.defaultView!.innerHeight);
+                    const { clientWidth, scrollWidth } = ownerDocument.documentElement;
+                    expect(scrollWidth).to.equal(clientWidth);
+                });
+                cy.get('#hero img').should('not.be.visible');
+                cy.get('#about img').scrollIntoView().should(($portrait) => {
+                    const image = $portrait[0] as HTMLImageElement;
+                    const biography = image.closest('#about')!.querySelector('p')!;
+                    const portraitBounds = image.getBoundingClientRect();
+                    const biographyBounds = biography.getBoundingClientRect();
+                    expect(image.currentSrc).to.match(/\/assets\/images\/sobre\.webp$/);
+                    expect(image.naturalWidth).to.be.greaterThan(0);
+                    if (width >= 768) {
+                        expect(portraitBounds.left).to.be.greaterThan(biographyBounds.right);
+                    } else {
+                        expect(portraitBounds.top).to.be.greaterThan(biographyBounds.bottom);
+                    }
+                });
+            });
+        }
     });
 
     // ============================================================================

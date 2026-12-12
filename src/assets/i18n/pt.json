@@ -9,9 +9,11 @@
     "HERO": {
         "TITLE_1": "Traduzindo Dados em",
         "TITLE_2": "Decisões Estratégicas",
-        "SUBTITLE": "Analista de BI Sênior | Engenheiro de Dados | Transformando Dados em Estratégia",
+        "SUBTITLE": "CIENTISTA DE DADOS | ENGENHARIA DE DADOS | BUSINESS INTELLIGENCE",
         "BTN_PROJECTS": "Ver Projetos",
-        "BTN_CV": "Ver Currículo"
+        "BTN_CV": "Baixar CV",
+        "CV_URL": "https://alcamargos.com/curriculo/assets/pdf/Alexsander-Lopes-Camargos-Curriculo-PT.pdf",
+        "PORTRAIT_ALT": "Retrato em preto e branco de Alexsander Lopes Camargos olhando para a direita"
     },
     "FOOTER": {
         "BUILT_WITH": "Design e Desenvolvimento por"
