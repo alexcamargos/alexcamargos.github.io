@@ -85,8 +85,8 @@
   },
   {
     "slug": "governanca-dados-single-source-truth",
-    "title": "Governanca de Dados e a Busca pela Fonte Unica da Verdade",
-    "description": "Estrategias organizacionais e tecnicas para alinhar metricas de negocio entre departamentos sem silos de informacao.",
+    "title": "Governança de dados e a busca pela fonte única da verdade",
+    "description": "Práticas organizacionais e técnicas para alinhar métricas de negócio entre departamentos e evitar silos de informação.",
     "date": "2026-10-10",
     "published": true,
     "featured": false,
@@ -102,6 +102,6 @@
     "cover_image": null,
     "readingTime": 1,
     "contentPath": "assets/content/articles/governanca-dados-single-source-truth.md",
-    "excerpt": "Estrategias organizacionais e tecnicas para alinhar metricas de negocio entre departamentos sem silos de informacao."
+    "excerpt": "Práticas organizacionais e técnicas para alinhar métricas de negócio entre departamentos e evitar silos de informação."
   }
 ]

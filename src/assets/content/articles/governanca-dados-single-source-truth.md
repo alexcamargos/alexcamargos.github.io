@@ -1,6 +1,6 @@
 ---
-title: "Governanca de Dados e a Busca pela Fonte Unica da Verdade"
-description: "Estrategias organizacionais e tecnicas para alinhar metricas de negocio entre departamentos sem silos de informacao."
+title: "Governança de dados e a busca pela fonte única da verdade"
+description: "Práticas organizacionais e técnicas para alinhar métricas de negócio entre departamentos e evitar silos de informação."
 date: "2026-10-10"
 published: true
 featured: false
@@ -9,17 +9,17 @@ canonical_url: "https://alcamargos.com/blog/governanca-dados-single-source-truth
 devto_id: null
 ---
 
-Divergências métricas entre relatórios financeiros e operacionais são frequentes em organizações que operam com bancos descentralizados. Quando duas equipes apresentam números distintos para o mesmo indicador, a confiança no ecossistema analítico se degrada.
+Em organizações que usam bancos de dados descentralizados, é comum que relatórios financeiros e operacionais divirjam. Quando duas equipes apresentam números diferentes para o mesmo indicador, fica mais difícil confiar nas análises.
 
-## Desafios Comuns em Ambientes Descentralizados
+## De onde vêm as divergências
 
-* Definições conflitantes de métricas fundamentais (ex.: receita bruta versus líquida).
-* Transformações aplicadas diretamente em planilhas sem versionamento em repositórios Git.
-* Ausência de catalogo centralizado de dados e dicionário de termos técnicos.
+* Equipes usam definições diferentes para métricas básicas, como receita bruta e receita líquida.
+* As transformações acontecem diretamente em planilhas e ficam fora do controle de versão no Git.
+* A organização carece de um catálogo central de dados e de um dicionário de termos técnicos.
 
-## Implementacao de Contratos de Dados
+## Como usar contratos de dados
 
-A adoção de contratos de dados (*Data Contracts*) formaliza o esquema entre produtores e consumidores. Cada conjunto de dados publicado deve ser acompanhado de documentação viva e testes automatizados de integridade:
+Um contrato de dados (*data contract*) registra o esquema acordado entre quem produz e quem consome os dados. Para cada conjunto publicado, mantenha a documentação atualizada e automatize os testes de integridade.
 
 ```json
 {
@@ -38,4 +38,4 @@ A adoção de contratos de dados (*Data Contracts*) formaliza o esquema entre pr
 }
 ```
 
-A governança não reside em ferramentas isoladas, mas no rigor de engenharia aplicado à definição e manutenção contínua das regras de negócio.
+Definir as regras de negócio com precisão e mantê-las atualizadas faz parte do trabalho de engenharia por trás da governança.
