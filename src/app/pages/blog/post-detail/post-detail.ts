@@ -6,6 +6,7 @@ import { MarkdownComponent } from 'ngx-markdown';
 import { BlogService } from '../../../core/services/blog.service';
 import { Article } from '../../../core/models/article.model';
 import { formatArticleDate } from '../../../core/utils/date-formatter';
+import { BlogLocale } from '../blog-locale';
 
 @Component({
   selector: 'app-post-detail',
@@ -16,6 +17,7 @@ import { formatArticleDate } from '../../../core/utils/date-formatter';
 })
 export class PostDetailComponent implements OnInit {
   private readonly blogService = inject(BlogService);
+  private readonly blogLocale = inject(BlogLocale);
   private readonly router = inject(Router);
 
   readonly slug = input<string>('');
@@ -75,6 +77,6 @@ export class PostDetailComponent implements OnInit {
   }
 
   formatDate(dateStr?: string): string {
-    return dateStr ? formatArticleDate(dateStr) : '';
+    return dateStr ? formatArticleDate(dateStr, this.blogLocale.dateLocale()) : '';
   }
 }

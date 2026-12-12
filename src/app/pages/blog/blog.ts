@@ -26,6 +26,10 @@ export class BlogComponent implements OnInit {
   readonly error = this.blogService.error;
 
   ngOnInit(): void {
+    this.loadArticles();
+  }
+
+  loadArticles(): void {
     this.blogService.loadArticles().subscribe();
   }
 }

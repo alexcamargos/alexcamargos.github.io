@@ -2,7 +2,7 @@
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
 
     <!-- Navegação de Retorno Superior -->
-    <nav class="mb-8" aria-label="Navegação secundária">
+    <nav class="mb-8" [attr.aria-label]="'BLOG.POST_NAV_LABEL' | translate">
       <a
         routerLink="/blog"
         class="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400 transition-colors group"
@@ -13,8 +13,8 @@
     </nav>
 
     @if (isLoading()) {
-      <div class="py-24 flex flex-col items-center justify-center text-slate-500">
-        <svg class="animate-spin h-8 w-8 text-sky-600 dark:text-sky-400 mb-4" fill="none" viewBox="0 0 24 24">
+      <div role="status" class="py-24 flex flex-col items-center justify-center text-slate-600 dark:text-slate-400">
+        <svg class="animate-spin motion-reduce:animate-none h-8 w-8 text-sky-700 dark:text-sky-400 mb-4" fill="none" viewBox="0 0 24 24" aria-hidden="true">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
         </svg>
@@ -22,15 +22,15 @@
       </div>
     } @else if (notFound() || !article()) {
       <div class="p-8 sm:p-12 text-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 shadow-sm">
-        <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+        <h1 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">
           {{ 'BLOG.POST_NOT_FOUND_TITLE' | translate }}
-        </h2>
+        </h1>
         <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 max-w-md mx-auto">
           {{ 'BLOG.POST_NOT_FOUND_MSG' | translate }}
         </p>
         <a
           routerLink="/blog"
-          class="inline-flex items-center px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-medium text-sm transition-colors"
+          class="inline-flex items-center min-h-10 px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white font-medium text-sm transition-colors"
         >
           {{ 'BLOG.BACK_TO_BLOG' | translate }}
         </a>
@@ -43,7 +43,7 @@
           <!-- Tags do artigo -->
           <div class="flex flex-wrap gap-2 text-xs font-mono mb-4">
             @for (tag of article()!.tags; track tag) {
-              <span class="text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded">
+              <span class="text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded">
                 #{{ tag }}
               </span>
             }
@@ -60,10 +60,10 @@
               {{ formatDate(article()!.date) }}
             </time>
             <span>&bull;</span>
-            <span>{{ article()!.readingTime }} min de leitura</span>
+            <span>{{ article()!.readingTime }} {{ 'BLOG.READING_TIME' | translate }}</span>
             @if (article()!.devto_id) {
               <span>&bull;</span>
-              <span class="text-slate-400 dark:text-slate-500">Sincronizado via Dev.to</span>
+              <span>{{ 'BLOG.SYNCED_VIA_DEVTO' | translate }}</span>
             }
           </div>
 
@@ -76,7 +76,7 @@
         </header>
 
         <!-- Área de Conteúdo Markdown -->
-        <div class="prose prose-slate dark:prose-invert max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-sky-600 dark:prose-a:text-sky-400 prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-800">
+        <div class="prose prose-slate dark:prose-invert max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-sky-700 dark:prose-a:text-sky-400 prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-800">
           <markdown
             [data]="cleanMarkdown()"
             [katex]="true"
@@ -95,9 +95,10 @@
           </a>
 
           @if (article()!.canonical_url) {
-            <div class="text-xs font-mono text-slate-400 dark:text-slate-500">
-              <span>URL Canônica: </span>
-              <a [href]="article()!.canonical_url" target="_blank" rel="noopener noreferrer" class="hover:underline">
+            <div class="min-w-0 text-xs font-mono text-slate-600 dark:text-slate-400">
+              <span>{{ 'BLOG.CANONICAL_URL' | translate }}</span>
+              <a [href]="article()!.canonical_url" target="_blank" rel="noopener noreferrer"
+                class="ml-1 underline underline-offset-2 [overflow-wrap:anywhere]">
                 {{ article()!.canonical_url }}
               </a>
             </div>

@@ -1,9 +1,10 @@
-import { Component, ChangeDetectionStrategy, input, signal, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { Article } from '../../../../core/models/article.model';
 import { formatArticleDate } from '../../../../core/utils/date-formatter';
+import { BlogLocale } from '../../blog-locale';
 
 @Component({
   selector: 'app-featured-section',
@@ -13,6 +14,8 @@ import { formatArticleDate } from '../../../../core/utils/date-formatter';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FeaturedSectionComponent {
+  private readonly blogLocale = inject(BlogLocale);
+
   readonly articles = input<Article[]>([]);
   readonly currentPage = signal<number>(0);
   readonly pageSize = 3;
@@ -23,12 +26,11 @@ export class FeaturedSectionComponent {
     return list.slice(start, start + this.pageSize);
   });
 
-  readonly counterText = computed(() => {
+  readonly counter = computed(() => {
     const total = this.articles().length;
-    if (total === 0) return '0 de 0';
-    const start = this.currentPage() * this.pageSize + 1;
+    const start = total === 0 ? 0 : this.currentPage() * this.pageSize + 1;
     const end = Math.min((this.currentPage() + 1) * this.pageSize, total);
-    return `${start}–${end} de ${total}`;
+    return { range: start === end ? String(start) : `${start}–${end}`, total };
   });
 
   readonly canPrev = computed(() => this.currentPage() > 0);
@@ -47,6 +49,6 @@ export class FeaturedSectionComponent {
   }
 
   formatDate(dateStr: string): string {
-    return formatArticleDate(dateStr);
+    return formatArticleDate(dateStr, this.blogLocale.dateLocale());
   }
 }

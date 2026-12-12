@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { PostListRowComponent } from './post-list-row';
 import { Article } from '../../../../core/models/article.model';
 
@@ -23,7 +24,7 @@ describe('PostListRowComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PostListRowComponent],
+      imports: [PostListRowComponent, TranslateModule.forRoot()],
       providers: [provideRouter([])]
     }).compileComponents();
 

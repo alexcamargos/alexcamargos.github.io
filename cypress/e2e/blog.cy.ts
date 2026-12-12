@@ -20,11 +20,10 @@ describe('Modulo de Blog - E2E Tests', () => {
       cy.get('.aor-featured').should('exist');
       cy.get('.aor-featured-card').should('have.length.at.least', 1);
 
-      // Verifica contador acessivel (ex: 1–3 de N)
       cy.get('.aor-featured [aria-live="polite"]')
         .should('exist')
         .invoke('text')
-        .should('match', /\d+–\d+ de \d+/);
+        .should('match', /\d+–\d+ of \d+/);
     });
 
     it('deve permitir navegar pelas paginas do carrossel de destaques se houver mais de 3 posts', () => {
@@ -32,7 +31,7 @@ describe('Modulo de Blog - E2E Tests', () => {
         const nextButton = $featured.find('button[aria-label*="artigos"], button[aria-label*="articles"]').last();
         if (!nextButton.is(':disabled')) {
           cy.wrap(nextButton).click();
-          cy.get('.aor-featured [aria-live="polite"]').should('contain.text', '4–');
+          cy.get('.aor-featured [aria-live="polite"]').should('contain.text', '4 of 4');
           // Volta para a primeira pagina
           const prevButton = $featured.find('button[aria-label*="artigos"], button[aria-label*="articles"]').first();
           cy.wrap(prevButton).click();
@@ -49,6 +48,20 @@ describe('Modulo de Blog - E2E Tests', () => {
         cy.get('p').should('exist');
       });
     });
+
+    it('deve trocar os rótulos e as datas ao mudar o idioma', () => {
+      cy.contains('header button', /^PT$/).click();
+      cy.get('.aor-featured').should('contain.text', 'Curadoria');
+      cy.get('.aor-featured [aria-live]').should('contain.text', '1–3 de 4');
+      cy.get('.aor-index-row time').first().should('contain.text', 'de nov.');
+
+      cy.contains('header button', /^EN$/).click();
+      cy.get('.aor-featured').should('contain.text', 'Curated');
+      cy.get('.aor-featured [aria-live]').should('contain.text', '1–3 of 4');
+      cy.get('.aor-index-row time').first().should('contain.text', 'Nov 04');
+      cy.get('[aria-labelledby="all-posts-heading"]').should('contain.text', '5 articles');
+    });
+
   });
 
   describe('Navegacao e Leitura de Artigo (/blog/:slug)', () => {
@@ -84,5 +97,22 @@ describe('Modulo de Blog - E2E Tests', () => {
       cy.get('header nav a[routerLink="/blog"]').first().click();
       cy.url().should('include', '/blog');
     });
+  });
+});
+
+describe('Falha no catálogo do Blog', () => {
+  it('deve exibir uma mensagem clara e recuperar os artigos ao tentar novamente', () => {
+    cy.intercept(
+      { method: 'GET', url: '**/assets/content/articles.json', times: 1 },
+      { statusCode: 503, body: 'Temporary test failure' }
+    ).as('catalogFailure');
+    cy.visit('/blog');
+    cy.wait('@catalogFailure');
+    cy.contains('header button', /^EN$/).click();
+    cy.get('main [role="alert"]').should('contain.text', 'The article list is temporarily unavailable')
+      .and('not.contain.text', 'Http failure response');
+
+    cy.contains('button', 'Try again').click();
+    cy.get('.aor-index-row').should('have.length', 5);
   });
 });

@@ -82,7 +82,7 @@ describe('FeaturedSectionComponent', () => {
     fixture.detectChanges();
 
     expect(component.visibleArticles().length).toBe(3);
-    expect(component.counterText()).toBe('1–3 de 4');
+    expect(component.counter()).toEqual({ range: '1–3', total: 4 });
     expect(component.canPrev()).toBe(false);
     expect(component.canNext()).toBe(true);
 
@@ -92,7 +92,7 @@ describe('FeaturedSectionComponent', () => {
     expect(component.currentPage()).toBe(1);
     expect(component.visibleArticles().length).toBe(1);
     expect(component.visibleArticles()[0].slug).toBe('post-4');
-    expect(component.counterText()).toBe('4–4 de 4');
+    expect(component.counter()).toEqual({ range: '4', total: 4 });
     expect(component.canPrev()).toBe(true);
     expect(component.canNext()).toBe(false);
 
@@ -103,11 +103,11 @@ describe('FeaturedSectionComponent', () => {
     expect(component.visibleArticles().length).toBe(3);
   });
 
-  it('deve retornar texto zero quando lista for vazia', () => {
+  it('deve retornar contagem zero quando a lista for vazia', () => {
     fixture.componentRef.setInput('articles', []);
     fixture.detectChanges();
 
-    expect(component.counterText()).toBe('0 de 0');
+    expect(component.counter()).toEqual({ range: '0', total: 0 });
     expect(component.visibleArticles().length).toBe(0);
   });
 });
