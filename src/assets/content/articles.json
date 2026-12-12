@@ -64,8 +64,8 @@
   },
   {
     "slug": "pipelines-dados-reativos-angular",
-    "title": "Pipelines de Dados Reativos em SPAs com Angular Signals",
-    "description": "Construcao de interfaces analiticas com baixo acoplamento e reatividade declarativa utilizando Angular 21.",
+    "title": "Pipelines de dados reativos em SPAs com Angular Signals",
+    "description": "Como usar a reatividade declarativa do Angular 21 para construir interfaces analíticas com baixo acoplamento.",
     "date": "2026-10-20",
     "published": true,
     "featured": true,
@@ -81,7 +81,7 @@
     "cover_image": null,
     "readingTime": 1,
     "contentPath": "assets/content/articles/pipelines-dados-reativos-angular.md",
-    "excerpt": "Construcao de interfaces analiticas com baixo acoplamento e reatividade declarativa utilizando Angular 21."
+    "excerpt": "Como usar a reatividade declarativa do Angular 21 para construir interfaces analíticas com baixo acoplamento."
   },
   {
     "slug": "governanca-dados-single-source-truth",

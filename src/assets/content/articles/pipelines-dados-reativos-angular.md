@@ -1,6 +1,6 @@
 ---
-title: "Pipelines de Dados Reativos em SPAs com Angular Signals"
-description: "Construcao de interfaces analiticas com baixo acoplamento e reatividade declarativa utilizando Angular 21."
+title: "Pipelines de dados reativos em SPAs com Angular Signals"
+description: "Como usar a reatividade declarativa do Angular 21 para construir interfaces analíticas com baixo acoplamento."
 date: "2026-10-20"
 published: true
 featured: true
@@ -9,11 +9,11 @@ canonical_url: "https://alcamargos.com/blog/pipelines-dados-reativos-angular"
 devto_id: null
 ---
 
-O gerenciamento de estado assíncrono em aplicações de visualização de dados exige previsibilidade e baixo consumo de memória. O modelo baseado em Signals no Angular simplifica o rastreamento de dependências sem a sobrecarga de operadores complexos do RxJS no caminho crítico de renderização de componentes de apresentação.
+Aplicações de visualização de dados precisam de um estado assíncrono previsível e com baixo consumo de memória. No Angular, Signals simplificam o rastreamento de dependências e dispensam operadores complexos do RxJS no caminho crítico de renderização dos componentes de apresentação.
 
-## Modelo Unidirecional de Sinais
+## Fluxo unidirecional de dados com Signals
 
-Ao compor dados derivados, a função `computed` recalcula valores sob demanda apenas quando os sinais dependentes sofrem alterações:
+Com `computed`, o Angular recalcula um valor derivado sob demanda, quando muda um dos sinais dos quais esse valor depende.
 
 ```typescript
 import { Component, computed, signal } from '@angular/core';
@@ -52,4 +52,4 @@ export class MetricSummaryComponent {
 }
 ```
 
-A transparência de dependências elimina vazamentos de memória e mantém as atualizações de interface restritas aos nós de DOM afetados.
+Nesse modelo, as dependências ficam explícitas, o que evita vazamentos de memória e limita as atualizações aos nós do DOM afetados.
