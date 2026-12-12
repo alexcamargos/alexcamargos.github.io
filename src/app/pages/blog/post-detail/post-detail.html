@@ -81,6 +81,7 @@
             [data]="cleanMarkdown()"
             [katex]="true"
             [lineNumbers]="true"
+            (ready)="updateFormulaTabStops()"
           ></markdown>
         </div>
 

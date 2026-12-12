@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, input, signal, computed, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, inject, input, signal, computed, ChangeDetectionStrategy, ElementRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -18,6 +18,7 @@ import { BlogLocale } from '../blog-locale';
 export class PostDetailComponent implements OnInit {
   private readonly blogService = inject(BlogService);
   private readonly blogLocale = inject(BlogLocale);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly router = inject(Router);
 
   readonly slug = input<string>('');
@@ -78,5 +79,12 @@ export class PostDetailComponent implements OnInit {
 
   formatDate(dateStr?: string): string {
     return dateStr ? formatArticleDate(dateStr, this.blogLocale.dateLocale()) : '';
+  }
+
+  @HostListener('window:resize')
+  updateFormulaTabStops(): void {
+    for (const formula of this.host.nativeElement.querySelectorAll<HTMLElement>('.katex-display')) {
+      formula.tabIndex = formula.scrollWidth > formula.clientWidth ? 0 : -1;
+    }
   }
 }

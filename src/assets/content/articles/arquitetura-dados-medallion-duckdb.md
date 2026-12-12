@@ -51,8 +51,8 @@ def process_gold_layer(source_dir: Path, output_file: Path) -> None:
 
 ## Análise de Compressão e Custo Computacional
 
-A eficiência do armazenamento colunar pode ser expressa pela razão de compressão \( R_c \):
+A eficiência do armazenamento colunar pode ser expressa pela razão de compressão \\( R_c \\):
 
 $$R_c = \frac{S_{raw} - S_{parquet}}{S_{raw}} \times 100\%$$
 
-Onde \( S_{raw} \) representa o volume em bytes dos arquivos brutos (geralmente CSV ou JSON) e \( S_{parquet} \) representa o tamanho dos arquivos compactados com algoritmo Zstandard. Em conjuntos de dados analíticos típicos, reduções superiores a 75% são rotineiras, enquanto o tempo de varredura (*scan time*) diminui em até dez vezes.
+Onde \\( S_{raw} \\) representa o volume em bytes dos arquivos brutos (geralmente CSV ou JSON) e \\( S_{parquet} \\) representa o tamanho dos arquivos compactados com algoritmo Zstandard. Em conjuntos de dados analíticos típicos, reduções superiores a 75% são rotineiras, enquanto o tempo de varredura (*scan time*) diminui em até dez vezes.

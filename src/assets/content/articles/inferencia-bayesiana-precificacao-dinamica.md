@@ -13,11 +13,11 @@ Modelos determinísticos de precificação costumam falhar ao ignorar a incertez
 
 ## Formulacao Matematica
 
-O teorema de Bayes nos fornece a distribuição a posteriori dos parâmetros de elasticidade \( \theta \) condicionados aos dados observados \( D \):
+O teorema de Bayes nos fornece a distribuição a posteriori dos parâmetros de elasticidade \\( \theta \\) condicionados aos dados observados \\( D \\):
 
 $$P(\theta \mid D) = \frac{P(D \mid \theta) P(\theta)}{P(D)} = \frac{P(D \mid \theta) P(\theta)}{\int P(D \mid \theta') P(\theta') d\theta'}$$
 
-Em termos de elasticidade-preço da demanda \( \epsilon \), definimos a relação linear logarítmica:
+Em termos de elasticidade-preço da demanda \\( \epsilon \\), definimos a relação linear logarítmica:
 
 $$\ln(Q) = \alpha + \epsilon \cdot \ln(P) + \nu$$
 

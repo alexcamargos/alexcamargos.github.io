@@ -65,6 +65,22 @@ describe('Modulo de Blog - E2E Tests', () => {
   });
 
   describe('Navegacao e Leitura de Artigo (/blog/:slug)', () => {
+    it('deve renderizar fórmulas em linha e confinar a rolagem da fórmula larga', () => {
+      cy.viewport(320, 568);
+      cy.visit('/blog/inferencia-bayesiana-precificacao-dinamica');
+      cy.get('markdown p .katex:not(.katex-display .katex)').should('have.length', 3);
+      cy.get('markdown .katex-display').first().should(($formula) => {
+        const formula = $formula[0];
+        const root = formula.ownerDocument.documentElement;
+        expect(formula.scrollWidth).to.be.greaterThan(formula.clientWidth);
+        expect(formula.tabIndex).to.equal(0);
+        expect(root.scrollWidth).to.equal(root.clientWidth);
+      });
+      cy.get('app-post-detail article header').should('contain.text', 'min read');
+      cy.contains('header button', /^PT$/).click();
+      cy.get('app-post-detail article header').should('contain.text', 'min de leitura');
+    });
+
     it('deve abrir um artigo ao clicar no titulo e exibir o conteudo em markdown', () => {
       cy.get('.aor-index-row h3 a').first().then(($link) => {
         const expectedTitle = $link.text().trim();
