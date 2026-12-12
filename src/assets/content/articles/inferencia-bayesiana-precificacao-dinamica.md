@@ -1,6 +1,6 @@
 ---
-title: "Inferencia Bayesiana Aplicada a Modelos de Precificacao Dinamica"
-description: "Modelagem probabilistica da elasticidade de demanda utilizando distribuicoes a priori e atualizacao bayesiana."
+title: "Inferência bayesiana em modelos de precificação dinâmica"
+description: "Como estimar a elasticidade da demanda com distribuições a priori e atualização bayesiana."
 date: "2026-11-02"
 published: true
 featured: true
@@ -9,25 +9,25 @@ canonical_url: "https://alcamargos.com/blog/inferencia-bayesiana-precificacao-di
 devto_id: null
 ---
 
-Modelos determinísticos de precificação costumam falhar ao ignorar a incerteza inerente à resposta do consumidor em cenários com poucas observações. A abordagem bayesiana incorpora conhecimento prévio do setor (*priors*) e calibra as distribuições à medida que novas vendas ocorrem.
+Com poucas observações, modelos determinísticos de precificação podem falhar por ignorar a incerteza sobre como o consumidor reage. A abordagem bayesiana parte do conhecimento do setor, expresso em distribuições a priori (*priors*), e atualiza essas distribuições à medida que novas vendas são registradas.
 
-## Formulacao Matematica
+## Formulação matemática
 
-O teorema de Bayes nos fornece a distribuição a posteriori dos parâmetros de elasticidade \\( \theta \\) condicionados aos dados observados \\( D \\):
+Dadas as observações \\( D \\), o teorema de Bayes fornece a distribuição a posteriori dos parâmetros de elasticidade \\( \theta \\).
 
 $$P(\theta \mid D) = \frac{P(D \mid \theta) P(\theta)}{P(D)} = \frac{P(D \mid \theta) P(\theta)}{\int P(D \mid \theta') P(\theta') d\theta'}$$
 
-Em termos de elasticidade-preço da demanda \\( \epsilon \\), definimos a relação linear logarítmica:
+A relação linear a seguir descreve a elasticidade-preço da demanda \\( \epsilon \\) em escala logarítmica.
 
 $$\ln(Q) = \alpha + \epsilon \cdot \ln(P) + \nu$$
 
-Com priors normais informativos baseados no histórico de categorias semelhantes:
+A distribuição a priori é normal e usa informações do histórico de categorias semelhantes.
 
 $$\epsilon \sim \mathcal{N}(\mu_0, \sigma_0^2)$$
 
-## Implementacao com Python e Numpy
+## Implementação com Python e NumPy
 
-Amostragem analítica simplificada via Conjugate Priors para parâmetros gaussianos:
+O exemplo usa distribuições a priori conjugadas para uma amostragem analítica simplificada de parâmetros gaussianos.
 
 ```python
 import numpy as np
@@ -43,4 +43,4 @@ def update_elasticity_posterior(prior_mean: float, prior_var: float,
     return post_mean, post_var
 ```
 
-A calibração contínua assegura decisões estáveis de margem mesmo diante de oscilações bruscas no volume de transações.
+A atualização contínua do modelo dá estabilidade às decisões de margem quando o volume de transações muda bruscamente.

@@ -22,8 +22,8 @@
   },
   {
     "slug": "inferencia-bayesiana-precificacao-dinamica",
-    "title": "Inferencia Bayesiana Aplicada a Modelos de Precificacao Dinamica",
-    "description": "Modelagem probabilistica da elasticidade de demanda utilizando distribuicoes a priori e atualizacao bayesiana.",
+    "title": "Inferência bayesiana em modelos de precificação dinâmica",
+    "description": "Como estimar a elasticidade da demanda com distribuições a priori e atualização bayesiana.",
     "date": "2026-11-02",
     "published": true,
     "featured": true,
@@ -39,7 +39,7 @@
     "cover_image": null,
     "readingTime": 1,
     "contentPath": "assets/content/articles/inferencia-bayesiana-precificacao-dinamica.md",
-    "excerpt": "Modelagem probabilistica da elasticidade de demanda utilizando distribuicoes a priori e atualizacao bayesiana."
+    "excerpt": "Como estimar a elasticidade da demanda com distribuições a priori e atualização bayesiana."
   },
   {
     "slug": "otimizacao-queries-grandes-volumes",
