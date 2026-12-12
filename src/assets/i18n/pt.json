@@ -2,7 +2,7 @@
     "NAV": {
         "ABOUT_ME": "Sobre",
         "PROJECTS": "Projetos",
-        "EXPERTISE": "Expertise",
+        "EXPERTISE": "Competências",
         "EDUCATION": "Formação",
         "BLOG": "Blog"
     },
@@ -19,7 +19,7 @@
         "BUILT_WITH": "Design e Desenvolvimento por"
     },
     "SKILLS": {
-        "TITLE": "Arsenal Técnico",
+        "TITLE": "Competências técnicas",
         "LANGUAGES_TOOLS": "Linguagens & Ferramentas",
         "MODELING_ML": "Modelagem & Machine Learning",
         "VISUALIZATION_STORYTELLING": "Visualização de Dados & Storytelling",
@@ -66,55 +66,55 @@
         "UNINTER": "Centro Universitário Internacional UNINTER"
     },
     "ABOUT_SECTION": {
-        "TITLE": "O Estrategista por trás do Código",
-        "HOOK": "Transformando volatilidade em direção. Com base sólida em Economia e 15 anos de liderança, não crio apenas modelos—eu engenho vantagens competitivas. Conecto algoritmos complexos a decisões estratégicas, usando Ciência de Dados para resolver problemas que realmente impactam o negócio.",
-        "HUMAN": "Para além do código, sou movido pela curiosidade intelectual. Seja mergulhando nos avanços de LLMs, revisitando teorias econométricas ou analisando tendências de mercado com um bom café, acredito que uma mente equilibrada e questionadora constrói as soluções mais resilientes."
+        "TITLE": "Sobre mim",
+        "HOOK": "Tenho formação em Economia e 15 anos de experiência em liderança. Uso ciência de dados para interpretar a volatilidade do mercado e traduzir o que modelos complexos mostram em decisões estratégicas. O objetivo é resolver problemas de negócio que afetam a competitividade.",
+        "HUMAN": "Fora dos projetos, leio sobre avanços em modelos de linguagem (LLMs), revisito a econometria e acompanho as tendências do mercado com um café. Essa curiosidade me leva a questionar premissas e a buscar soluções que funcionem quando as condições mudam."
     },
     "PROJECTS_SECTION": {
-        "TITLE": "Projetos em Destaque"
+        "TITLE": "Projetos selecionados"
     },
     "PROJECT_CARD": {
-        "BUSINESS_IMPACT": "Impacto de Negócio",
+        "BUSINESS_IMPACT": "Impacto no negócio",
         "GITHUB": "GitHub",
         "LIVE_DEMO": "Ver ao vivo"
     },
     "PROJECTS": {
         "P1": {
             "TITLE": "Nexus Equity Graph",
-            "SHORT_DESC": "Sistema de IA Multiagente para Análise Financeira Autônoma usando LangGraph.",
-            "IMPACT": "Orquestrou uma equipe de agentes de IA especializados para analisar dados do mercado de ações, reduzindo o tempo de análise fundamentalista em 95%."
+            "SHORT_DESC": "Sistema multiagente de IA que usa LangGraph para fazer análise financeira de forma autônoma.",
+            "IMPACT": "O sistema coordena agentes especializados para analisar dados do mercado de ações. Com ele, o tempo de análise fundamentalista caiu 95%."
         },
         "P2": {
             "TITLE": "Lastro.AI",
-            "SHORT_DESC": "Sistema de Geração Aumentada por Recuperação (RAG) para análise de documentos não estruturados.",
-            "IMPACT": "Construiu um mecanismo inteligente de processamento de documentos que extrai insights de contratos em PDF complexos com alta precisão."
+            "SHORT_DESC": "Usa geração aumentada por recuperação (RAG) para analisar documentos não estruturados.",
+            "IMPACT": "O sistema extrai informações de contratos complexos em PDF com alta precisão."
         },
         "P3": {
             "TITLE": "Bacen IF.data AutoScraper & Data Manager",
-            "SHORT_DESC": "Pipeline ETL ponta a ponta para o Banco Central do Brasil (IF.data) usando Selenium, Polars e DuckDB.",
-            "IMPACT": "Transformou dias de relatórios manuais em um mecanismo de dados OLAP totalmente automatizado e confiável, acelerando diretamente o BI e a análise financeira."
+            "SHORT_DESC": "Pipeline ETL de ponta a ponta para o IF.data do Banco Central do Brasil, com Selenium, Polars e DuckDB.",
+            "IMPACT": "O processamento OLAP confiável e totalmente automatizado substituiu dias de trabalho manual com relatórios e acelerou o BI e a análise financeira."
         },
         "P4": {
             "TITLE": "PySGS SDK",
-            "SHORT_DESC": "Wrapper Python oficial para o Sistema Gerenciador de Séries Temporais do Banco Central.",
-            "IMPACT": "Desenvolveu uma ferramenta de código aberto simplificando o acesso a mais de 20.000 indicadores econômicos para a comunidade de ciência de dados brasileira."
+            "SHORT_DESC": "Wrapper oficial em Python para o Sistema Gerenciador de Séries Temporais do Banco Central.",
+            "IMPACT": "A ferramenta de código aberto facilita o acesso da comunidade brasileira de ciência de dados a mais de 20.000 indicadores econômicos."
         },
         "P5": {
             "TITLE": "PyFundamentus API",
-            "SHORT_DESC": "API de alto desempenho para acessar dados fundamentalistas da B3.",
-            "IMPACT": "Democratizou o acesso a avaliações financeiras, apoiando estratégias de investimento baseadas em dados para milhares de usuários."
+            "SHORT_DESC": "API de alto desempenho para consultar dados fundamentalistas da B3.",
+            "IMPACT": "A API facilitou o acesso de milhares de usuários a avaliações financeiras e ajudou a embasar estratégias de investimento em dados."
         },
         "P6": {
             "TITLE": "Economic Intelligence Suite",
-            "SHORT_DESC": "Conjunto de modelagem preditiva para indicadores macroeconômicos brasileiros (PIB, Selic).",
-            "IMPACT": "Implementou modelos ARIMA e de Machine Learning para prever tendências econômicas com alta precisão para planejamento estratégico."
+            "SHORT_DESC": "Modelos preditivos para indicadores macroeconômicos brasileiros, como o PIB e a Selic.",
+            "IMPACT": "Os modelos ARIMA e de aprendizado de máquina preveem tendências econômicas com alta precisão. As previsões apoiam o planejamento estratégico."
         }
     },
     "BLOG": {
         "TITLE": "Notas & Artigos",
         "EDITORIAL_LABEL": "Blog Editorial",
         "TOPICS_LABEL": "Dados e Engenharia",
-        "SUBTITLE": "Explorações analíticas sobre engenharia de dados, business intelligence, modelos estatísticos e desenvolvimento de software.",
+        "SUBTITLE": "Escrevo sobre engenharia de dados, business intelligence, modelos estatísticos e desenvolvimento de software.",
         "FEATURED_TITLE": "Destaques",
         "CURATION": "Curadoria",
         "FEATURED_COUNTER": "{{range}} de {{total}}",
@@ -128,9 +128,9 @@
         "CANONICAL_URL": "URL canônica:",
         "POST_NAV_LABEL": "Navegação do artigo",
         "BACK_TO_BLOG": "Voltar aos artigos",
-        "LOADING": "Carregando catálogo de artigos...",
-        "LOADING_POST": "Carregando artigo...",
-        "ERROR_TITLE": "Erro ao carregar conteúdo",
+        "LOADING": "Carregando artigos…",
+        "LOADING_POST": "Carregando artigo…",
+        "ERROR_TITLE": "Não foi possível carregar os artigos",
         "ERROR_MSG": "A lista de artigos está temporariamente indisponível. Tente novamente.",
         "RETRY": "Tentar novamente",
         "EMPTY_POSTS": "Nenhum artigo publicado no momento.",

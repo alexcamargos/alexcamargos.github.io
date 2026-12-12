@@ -218,13 +218,13 @@ describe('Portfolio SPA - E2E Tests', () => {
         });
 
         it('should translate the About section title', () => {
-            cy.get('#about h2').should('contain.text', 'The Strategist Behind the Code');
+            cy.get('#about h2').should('contain.text', 'About Me');
 
             // Switch to Portuguese
             cy.contains('button', 'PT').click();
             cy.wait(500);
 
-            cy.get('#about h2').should('contain.text', 'O Estrategista por trás do Código');
+            cy.get('#about h2').should('contain.text', 'Sobre mim');
         });
     });
 
