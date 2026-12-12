@@ -1,8 +1,8 @@
 [
   {
     "slug": "arquitetura-dados-medallion-duckdb",
-    "title": "Arquitetura Medallion com DuckDB e Parquet para Pipelines Locais",
-    "description": "Como estruturar camadas Bronze, Silver e Gold em ambientes analíticos compactos utilizando DuckDB e formato colunar Parquet.",
+    "title": "Arquitetura Medallion com DuckDB e Parquet em pipelines locais",
+    "description": "Como organizar as camadas Bronze, Silver e Gold em um ambiente analítico compacto com DuckDB e arquivos Parquet.",
     "date": "2026-11-04",
     "published": true,
     "featured": true,
@@ -18,7 +18,7 @@
     "cover_image": null,
     "readingTime": 2,
     "contentPath": "assets/content/articles/arquitetura-dados-medallion-duckdb.md",
-    "excerpt": "Como estruturar camadas Bronze, Silver e Gold em ambientes analíticos compactos utilizando DuckDB e formato colunar Parquet."
+    "excerpt": "Como organizar as camadas Bronze, Silver e Gold em um ambiente analítico compacto com DuckDB e arquivos Parquet."
   },
   {
     "slug": "inferencia-bayesiana-precificacao-dinamica",

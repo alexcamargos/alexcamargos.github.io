@@ -1,6 +1,6 @@
 ---
-title: "Arquitetura Medallion com DuckDB e Parquet para Pipelines Locais"
-description: "Como estruturar camadas Bronze, Silver e Gold em ambientes analíticos compactos utilizando DuckDB e formato colunar Parquet."
+title: "Arquitetura Medallion com DuckDB e Parquet em pipelines locais"
+description: "Como organizar as camadas Bronze, Silver e Gold em um ambiente analítico compacto com DuckDB e arquivos Parquet."
 date: "2026-11-04"
 published: true
 featured: true
@@ -9,21 +9,21 @@ canonical_url: "https://alcamargos.com/blog/arquitetura-dados-medallion-duckdb"
 devto_id: null
 ---
 
-A organização de dados em camadas analíticas consolidadas resolve gargalos clássicos de rastreabilidade e governança. O padrão Medallion divide o ciclo de vida da informação em três estágios físicos e conceituais bem definidos: Bronze (dados brutos imutáveis), Silver (dados limpos e estruturados) e Gold (modelos analíticos agregados para consumo).
+Separar os dados em camadas facilita a rastreabilidade e a governança do pipeline. O padrão Medallion divide o ciclo de vida dos dados em três estágios, tanto na organização dos arquivos quanto no tratamento da informação. A camada Bronze preserva os dados brutos e imutáveis. A Silver reúne os dados limpos e estruturados. A Gold concentra os modelos analíticos agregados que serão consumidos.
 
-Neste artigo, avaliamos como o DuckDB em conjunto com arquivos Parquet viabiliza a execução local dessas transformações sem a necessidade de infraestrutura de nuvem pesada durante as fases de experimentação e validação.
+DuckDB e Parquet permitem executar essas transformações localmente. Durante a experimentação e a validação, o pipeline pode rodar em um ambiente leve.
 
-## Estrutura Física das Camadas
+## Como organizar as pastas
 
-A segregação das pastas deve seguir rigorosamente a unidirecionalidade do fluxo de dados:
+Os dados passam pelas pastas em uma única direção, da entrada até as tabelas para análise.
 
-* `data/raw/`: Armazena os dados originais recebidos de APIs ou sistemas transacionais em seu estado nativo.
-* `data/interim/`: Dados tipados, com esquema validado e nulos tratados.
-* `data/processed/`: Tabelas agregadas no formato Parquet, otimizadas para leitura analítica de alta performance.
+* `data/raw/` guarda os dados recebidos de APIs ou sistemas transacionais no formato original.
+* `data/interim/` contém dados tipados, com esquema validado e valores nulos tratados.
+* `data/processed/` reúne as tabelas agregadas em Parquet, preparadas para leitura analítica de alto desempenho.
 
 ## Pipeline com DuckDB em Python
 
-O código a seguir demonstra a consolidação dos dados da camada intermediária para a camada analítica final:
+O exemplo usa DuckDB em Python para consolidar os dados da camada intermediária e gravar o resultado na camada analítica final.
 
 ```python
 import duckdb
@@ -49,10 +49,10 @@ def process_gold_layer(source_dir: Path, output_file: Path) -> None:
     con.close()
 ```
 
-## Análise de Compressão e Custo Computacional
+## Compressão e custo da leitura
 
-A eficiência do armazenamento colunar pode ser expressa pela razão de compressão \\( R_c \\):
+A razão de compressão \\( R_c \\) mede quanto espaço o armazenamento colunar economiza.
 
 $$R_c = \frac{S_{raw} - S_{parquet}}{S_{raw}} \times 100\%$$
 
-Onde \\( S_{raw} \\) representa o volume em bytes dos arquivos brutos (geralmente CSV ou JSON) e \\( S_{parquet} \\) representa o tamanho dos arquivos compactados com algoritmo Zstandard. Em conjuntos de dados analíticos típicos, reduções superiores a 75% são rotineiras, enquanto o tempo de varredura (*scan time*) diminui em até dez vezes.
+Na fórmula, \\( S_{raw} \\) é o tamanho em bytes dos arquivos brutos, geralmente em CSV ou JSON. Já \\( S_{parquet} \\) é o tamanho dos arquivos Parquet compactados com Zstandard. Em conjuntos de dados analíticos típicos, é comum obter reduções acima de 75% no tamanho dos arquivos. O tempo de varredura (*scan time*) pode diminuir em até dez vezes.
