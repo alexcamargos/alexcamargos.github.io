@@ -198,8 +198,9 @@ describe('Portfolio SPA - E2E Tests', () => {
                     .to.equal('CIENTISTA DE DADOS | ENGENHARIA DE DADOS | BUSINESS INTELLIGENCE');
             });
             cy.contains('#hero a', 'Ver Projetos').should('be.visible');
-            cy.contains('#hero a[download]', 'Baixar CV').should('have.attr', 'href',
-                'https://alcamargos.com/curriculo/assets/pdf/Alexsander-Lopes-Camargos-Curriculo-PT.pdf');
+            cy.get('#hero a[href="https://alcamargos.com/curriculo/"]:not([download])')
+                .should('be.visible')
+                .and(($link) => expect($link.text().trim()).to.equal('Ver currículo'));
         });
 
         it('should change page content to English when clicking EN button', () => {
@@ -213,8 +214,9 @@ describe('Portfolio SPA - E2E Tests', () => {
                     .to.equal('DATA SCIENTIST | DATA ENGINEERING | BUSINESS INTELLIGENCE');
             });
             cy.contains('#hero a', 'View Work').should('be.visible');
-            cy.contains('#hero a[download]', 'Download CV').should('have.attr', 'href',
-                'https://alcamargos.com/curriculo/assets/pdf/Alexsander-Lopes-Camargos-Resume-EN.pdf');
+            cy.get('#hero a[href="https://alcamargos.com/curriculo/"]:not([download])')
+                .should('be.visible')
+                .and(($link) => expect($link.text().trim()).to.equal('View CV'));
         });
 
         it('should translate the About section title', () => {
