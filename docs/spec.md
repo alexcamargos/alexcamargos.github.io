@@ -1,7 +1,7 @@
 # Especificação do Sistema — alcamargos-portfolio
 
 ## 1. Visão Geral e Mapa de Escopo
-- **Stack detectada:** Angular 21.1 + TypeScript 5.9 + Tailwind CSS 3.4 + `@ngx-translate/core` + `ngx-markdown` (KaTeX/Prism.js) + Vitest 4 + Cypress 15 + scripts Node.js (`gray-matter`).
+- **Stack detectada:** Angular 21.2 + TypeScript 5.9 + Tailwind CSS 3.4 + `@ngx-translate/core` + `ngx-markdown` (KaTeX/Prism.js) + Vitest 4 + Cypress 15 + scripts Node.js (`gray-matter`).
 - **Modo de onboarding:** `completo` (31 arquivos de produção, ~1.871 linhas reais; `.angular/cache` desconsiderado por ser cache de build).
 - **Escopo ativo nesta fase:** SPA completa (`src/app/`) e automações de conteúdo (`scripts/generate-posts-index.js`, `scripts/sync-devto.js`).
 - **Fora do escopo atual (mapeado apenas em alto nível):** Arquivos de conteúdo editorial (`src/assets/content/articles/*.md`) e checklist manual legado (`docs/MANUAL_QA_CHECKLIST.md`).
@@ -10,11 +10,12 @@
 - **Entrypoints:** `src/main.ts:1-7`, `src/index.html:1-31`, `src/app/app.ts:9-36`, `src/app/app.routes.ts:4-15`, `scripts/generate-posts-index.js:51-117`, `scripts/sync-devto.js:143-199`.
 - **Fluxo ponta a ponta (Portfólio):** `src/main.ts:6` -> `App` (`src/app/app.ts:15-36`, inicializa i18n) -> `HeaderComponent` / `RouterOutlet` / `FooterComponent` -> `HomeComponent` (`src/app/pages/home/home.ts:15-179`) consome `ProjectService.getProjects()` (`src/app/core/services/project.ts:12-79`) e renderiza `ProjectCardComponent`.
 - **Fluxo ponta a ponta (Blog e Conteúdo):** `scripts/generate-posts-index.js:51-115` lê `src/assets/content/articles/*.md`, valida frontmatter e grava `src/assets/content/articles.json` -> `BlogService` (`src/app/core/services/blog.service.ts:28-65`) carrega catálogo via HTTP e expõe sinais `publishedArticles` e `featuredArticles` -> `BlogComponent` (`src/app/pages/blog/blog.ts:20-31`) renderiza `FeaturedSectionComponent` e `PostListRowComponent` -> `PostDetailComponent` (`src/app/pages/blog/post-detail/post-detail.ts:17-80`) carrega o `.md`, remove o frontmatter e renderiza via `ngx-markdown` com KaTeX e line numbers.
-- **Fluxo de publicação externa:** `.github/workflows/deploy.yml:56-75` executa `scripts/sync-devto.js:143-195` em pushes na `main`/`master` quando `DEVTO_API_KEY` está definida, atualizando `devto_id` no frontmatter local e regenerando `articles.json`.
+- **Fluxo de publicação externa:** o workflow executa `scripts/sync-devto.js` na `master` quando o segredo de repositório `DEVTO_API_KEY` está disponível. Se a sincronização gravar novos `devto_id`, o CI atualiza o frontmatter e o índice no mesmo commit de automação. Quando o segredo está vazio ou indisponível, o CI registra a etapa pulada no resumo e segue com o site.
 
 ## 3. Contratos Extraídos (Comportamento Atual)
 
 ### 3.1 Bootstrap, Roteamento, i18n e Tema
+- O primeiro `Tab` oferece um atalho traduzido para o conteúdo principal. Ao fechar o menu móvel com `Esc` a partir de um item do menu, o foco volta ao botão que o abriu. O botão de menu anuncia a ação disponível e o alternador de modo escuro expõe seu estado.
 - **[MEDIA]** A aplicação define três rotas principais (`/`, `/blog` lazy, `/blog/:slug` lazy) com fallback `**` redirecionando para `''`, vinculação de parâmetros por `withComponentInputBinding()` e restauração de scroll/âncoras — Evidência: `src/app/app.routes.ts:4-15`, `src/app/app.config.ts:17-27`.
 - **[MEDIA]** Os dicionários de tradução são carregados via HTTP de `./assets/i18n/{lang}.json` com idioma padrão `'en'` e suporte a `['en', 'pt']` — Evidência: `src/app/app.config.ts:32-47`, `src/app/app.ts:21-22`.
 - **[ALTA]** `App` lê e persiste a chave `lang` via `safeGetStorageItem`/`safeSetStorageItem`, sincroniza `document.documentElement.lang` e aplica fallback `'en'` quando `localStorage` está indisponível — Evidência: `src/app/app.ts:24-35`, `src/app/core/utils/safe-storage.ts:27-59` | Teste: `src/app/app.spec.ts:14-34`, `src/app/core/utils/safe-storage.spec.ts:4-37`.
@@ -24,6 +25,7 @@
 - **[ALTA]** `FooterComponent` exibe o ano corrente via signal `currentYear` — Evidência: `src/app/components/footer/footer.ts:11-13`.
 
 ### 3.2 Portfólio (Home e Projetos)
+- O retrato do hero usa variantes WebP de 560 e 832 px, selecionadas conforme a largura disponível e a densidade de pixels. O PNG original é a alternativa para navegadores sem suporte a WebP. Os temas sincronizam `color-scheme` e `theme-color`.
 - **[ALTA]** `ProjectService.getProjects()` retorna 6 projetos estáticos com chaves de tradução `PROJECTS.P1..P6`, stack técnica e links GitHub/PyPI — Evidência: `src/app/core/services/project.ts:12-79` | Teste: `src/app/core/services/project.spec.ts:17-21`.
 - **[ALTA]** `HomeComponent` expõe listas de `skills` (5 categorias) e `education` (5 formações) e consome `ProjectService` via `toSignal`. Os testes em `src/app/pages/home/home.spec.ts` cobrem a criação do componente e as duas listas.
 - **[ALTA]** Em paisagem a partir de 1024 px, o retrato encosta nas bordas esquerda e inferior do hero e carrega com prioridade alta. A seção Sobre mostra a biografia. Em retrato ou abaixo de 1024 px, o hero exibe o título, o subtítulo e as ações. Sobre carrega sob demanda o WebP derivado de `src/assets/images/sobre.png`, com o PNG como alternativa. A foto fica à direita da biografia a partir de 768 px e abaixo do texto em telas menores.
@@ -31,6 +33,8 @@
 - **[ALTA]** `ProjectCardComponent` exige `input.required<Project>()` e renderiza título, descrição, impacto de negócio e tags traduzidas — Evidência: `src/app/components/project-card/project-card.ts:12-14`.
 
 ### 3.3 Módulo de Blog e Formatação de Datas
+- A página dos destaques pode ser aberta diretamente com `?featured=2`. A primeira página usa a URL sem esse parâmetro. Os controles mantêm o foco ao chegar aos limites e a navegação do histórico restaura a página dos destaques.
+- O blog e os artigos têm títulos de aba próprios. Os títulos, resumos e corpos dos artigos são marcados como `pt-BR`. A interface e os metadados traduzidos seguem o idioma selecionado.
 - **[ALTA]** `BlogService.loadArticles()` realiza cache em memória (se `articles().length > 0`, retorna `of(articles)`), requisita `assets/content/articles.json`, atualiza `isLoading`/`error` e calcula `publishedArticles` (`published === true`) e `featuredArticles` (`published && featured`) — Evidência: `src/app/core/services/blog.service.ts:16-49` | Teste: `src/app/core/services/blog.service.spec.ts:77-102`.
 - **[ALTA]** `BlogService.getArticleBySlug()` busca no catálogo carregado e `getArticleContent()` busca `assets/content/articles/${slug}.md` como texto puro — Evidência: `src/app/core/services/blog.service.ts:55-65` | Teste: `src/app/core/services/blog.service.spec.ts:104-124`.
 - **[ALTA]** `BlogComponent` carrega o catálogo ao entrar na página e alimenta a seção de destaques e a lista de artigos. Em caso de falha, o Blog exibe uma mensagem no idioma ativo e oferece uma nova tentativa.
@@ -42,6 +46,10 @@
 - **[ALTA]** `formatArticleDate` e `formatShortArticleDate` formatam datas ISO `YYYY-MM-DD` em UTC (padrão `'pt-BR'`), retornam `''` para entrada vazia e devolvem a string original em caso de formato inválido — Evidência: `src/app/core/utils/date-formatter.ts:10-42` | Teste: `src/app/core/utils/date-formatter.spec.ts:4-39`.
 
 ### 3.4 Scripts de Indexação e Sincronização (Node.js)
+- O artefato de produção deve incluir `blog/index.html` e `blog/<slug>/index.html` para cada artigo publicado no catálogo do build. O GitHub Pages serve essas entradas por diretório. URLs sem barra final podem redirecionar para a forma com barra. Rotas desconhecidas continuam usando o fallback `404.html`.
+- O GitHub Pages recebe o artefato da `master` após o build com Node.js 24 e `npm run test:pages`. Após publicar, o workflow exige HTTP `200` no blog e em cada artigo publicado no artefato.
+- O CI bloqueia vulnerabilidades altas ou críticas nas dependências de produção e vulnerabilidades críticas no conjunto completo de dependências.
+- O domínio `alcamargos.com` e o redirecionamento para HTTPS são configurados em **Settings → Pages**. A opção **Enforce HTTPS** deve estar ativa para redirecionar acessos via HTTP. O ambiente `github-pages` deve aceitar deploys apenas da `master`, conforme a regra em **Settings → Environments**.
 - **[MEDIA]** `scripts/generate-posts-index.js` valida campos obrigatórios (`title`, `description`, `date`, `published`, `tags` array, `date` válida), calcula `readingTime` (200 palavras/min, mínimo 1, ignorando blocos de código), ordena em ordem cronológica decrescente e gera `src/assets/content/articles.json`; executa `generateIndex()` diretamente no top-level (barreira para importação em testes) — Evidência: `scripts/generate-posts-index.js:22-117`.
 - **[ALTA]** `scripts/sync-devto.js` sanitiza tags para alfanumérico minúsculo (máximo 4 tags), força `canonical_url` para `https://alcamargos.com/blog/<slug>`, envia artigos novos via `POST` (incluindo `published: false` como rascunho) gravando `devto_id` e `canonical_url` no frontmatter local, e atualiza artigos existentes com `devto_id` via `PUT` sem reescrever o arquivo local — Evidência: `scripts/sync-devto.js:32-138` | Teste: `scripts/sync-devto.test.js:20-105`.
 - **[MEDIA]** `scripts/sync-devto.js` trata rate limit HTTP `429` via `retry-after` (até 3 tentativas), falha de rede com espera de 2 s e encerra com `exit 0` sem erro quando `DEVTO_API_KEY` não está configurada — Evidência: `scripts/sync-devto.js:47-67`, `scripts/sync-devto.js:144-149`.

@@ -6,6 +6,12 @@
 - [ ] Expandir testes de caracterização em `scripts/sync-devto.test.js` cobrindo `fetchWithRetry` (HTTP 429 com `retry-after`, retry de rede e falha persistente) e comportamento de `main()` sem `DEVTO_API_KEY`
 
 ## Evolução / Refatoração Guiada por Spec
+- [x] Gerar entradas estáticas para o blog e os artigos publicados no GitHub Pages. O CI verifica o artefato com `npm run test:pages` após o build.
+- [x] Atualizar o deploy do GitHub Pages, preservar a verificação do artefato e automatizar a conferência do acesso direto ao blog após a publicação.
+- [x] Corrigir as vulnerabilidades críticas do CI e altas das dependências de produção, com verificação no workflow.
+- [ ] Ativar **Enforce HTTPS** em **Settings → Pages** e conferir a restrição à `master` no ambiente `github-pages`.
+- [x] Adicionar o atalho de teclado, preservar o foco no menu e nos destaques, traduzir os controles e corrigir idioma editorial e contraste.
+- [x] Servir o retrato do hero em dois tamanhos WebP, sincronizar o tema do navegador e limitar as transições dos cartões às propriedades que mudam.
 - [x] Refatorar o hero da Home com retrato, tipografia editorial, textos em PT/EN e CTAs acessíveis nos dois temas.
 - [x] Reenquadrar o retrato no hero de telas largas em paisagem e movê-lo para Sobre em retrato ou abaixo de 1024 px.
 - [x] Exibir um retrato por layout. Com foto no hero, Sobre mostra a biografia. Nos demais casos, Sobre exibe `sobre.png`.
