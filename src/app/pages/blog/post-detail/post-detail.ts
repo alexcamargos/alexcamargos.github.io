@@ -1,5 +1,6 @@
-import { Component, OnInit, inject, input, signal, computed, ChangeDetectionStrategy, ElementRef, HostListener } from '@angular/core';
+import { Component, OnInit, inject, input, signal, computed, effect, ChangeDetectionStrategy, ElementRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Title } from '@angular/platform-browser';
 import { RouterModule, Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { MarkdownComponent } from 'ngx-markdown';
@@ -20,6 +21,7 @@ export class PostDetailComponent implements OnInit {
   private readonly blogLocale = inject(BlogLocale);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly router = inject(Router);
+  private readonly pageTitle = inject(Title);
 
   readonly slug = input<string>('');
 
@@ -32,6 +34,13 @@ export class PostDetailComponent implements OnInit {
     const raw = this.rawMarkdown();
     return raw.replace(/^---[\s\S]*?---\s*/, '');
   });
+
+  constructor() {
+    effect(() => {
+      const title = this.notFound() ? 'Blog' : this.article()?.title ?? 'Blog';
+      this.pageTitle.setTitle(`${title} | Alexsander Lopes Camargos`);
+    });
+  }
 
   ngOnInit(): void {
     const currentSlug = this.slug();
