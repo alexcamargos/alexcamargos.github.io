@@ -29,7 +29,7 @@ describe('Modulo de Blog - E2E Tests', () => {
     it('deve permitir navegar pelas paginas do carrossel de destaques se houver mais de 3 posts', () => {
       cy.get('.aor-featured').then(($featured) => {
         const nextButton = $featured.find('button[aria-label*="artigos"], button[aria-label*="articles"]').last();
-        if (!nextButton.is(':disabled')) {
+        if (nextButton.attr('aria-disabled') === 'false') {
           cy.wrap(nextButton).click();
           cy.get('.aor-featured [aria-live="polite"]').should('contain.text', '4 of 4');
           // Volta para a primeira pagina

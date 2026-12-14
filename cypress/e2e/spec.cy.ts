@@ -123,7 +123,7 @@ describe('Portfolio SPA - E2E Tests', () => {
                 const initialDarkMode = $html.hasClass('dark');
 
                 // Find and click the theme toggle button
-                cy.get('button[aria-label="Toggle Theme"]').click();
+                cy.get('button[data-theme-toggle]').click();
 
                 // Verify class toggled
                 if (initialDarkMode) {
@@ -139,8 +139,8 @@ describe('Portfolio SPA - E2E Tests', () => {
                 const initialDarkMode = $html.hasClass('dark');
 
                 // Toggle twice
-                cy.get('button[aria-label="Toggle Theme"]').click();
-                cy.get('button[aria-label="Toggle Theme"]').click();
+                cy.get('button[data-theme-toggle]').click();
+                cy.get('button[data-theme-toggle]').click();
 
                 // Should be back to initial state
                 if (initialDarkMode) {
@@ -157,7 +157,7 @@ describe('Portfolio SPA - E2E Tests', () => {
                 const initialBgColor = window.getComputedStyle($body[0]).backgroundColor;
 
                 // Toggle dark mode
-                cy.get('button[aria-label="Toggle Theme"]').click();
+                cy.get('button[data-theme-toggle]').click();
 
                 // Wait for transition
                 cy.wait(350);
@@ -175,13 +175,13 @@ describe('Portfolio SPA - E2E Tests', () => {
             cy.get('html').invoke('removeClass', 'dark');
 
             // In light mode, moon icon should be visible (block), sun icon hidden
-            cy.get('button[aria-label="Toggle Theme"] svg.block.dark\\:hidden').should('be.visible');
+            cy.get('button[data-theme-toggle] svg.block.dark\\:hidden').should('be.visible');
 
             // Toggle to dark mode
             cy.get('html').invoke('addClass', 'dark');
 
             // In dark mode, sun icon should be visible (hidden.dark:block), moon icon hidden
-            cy.get('button[aria-label="Toggle Theme"] svg.hidden.dark\\:block').should('be.visible');
+            cy.get('button[data-theme-toggle] svg.hidden.dark\\:block').should('be.visible');
         });
     });
 
@@ -287,7 +287,7 @@ describe('Portfolio SPA - E2E Tests', () => {
                 const portraitBounds = image.getBoundingClientRect();
                 const heroBounds = hero.getBoundingClientRect();
                 expect(image.loading).to.equal('eager');
-                expect(image.currentSrc).to.match(/\/assets\/images\/hero-portrait\.png$/);
+                expect(image.currentSrc).to.match(/\/assets\/images\/hero-portrait-(560|832)\.webp$/);
                 expect(image.naturalWidth).to.be.greaterThan(0);
                 expect(image.alt).to.include('Camargos');
                 expect(portraitBounds.left).to.be.closeTo(heroBounds.left, 1);
@@ -357,12 +357,12 @@ describe('Portfolio SPA - E2E Tests', () => {
             cy.get('nav.hidden.md\\:flex').should('not.be.visible');
 
             // Mobile menu button should be visible
-            cy.get('button[aria-label="Open Menu"]').should('be.visible');
+            cy.get('button[aria-controls="mobile-navigation"]').should('be.visible');
         });
 
         it('should open mobile menu when clicking hamburger button', () => {
             // Click hamburger menu
-            cy.get('button[aria-label="Open Menu"]').click();
+            cy.get('button[aria-controls="mobile-navigation"]').click();
 
             // Mobile menu drawer should appear
             cy.get('.md\\:hidden nav').should('be.visible');
@@ -374,14 +374,14 @@ describe('Portfolio SPA - E2E Tests', () => {
 
         it('should close mobile menu when clicking a navigation link', () => {
             // Open mobile menu
-            cy.get('button[aria-label="Open Menu"]').click();
+            cy.get('button[aria-controls="mobile-navigation"]').click();
             cy.get('.md\\:hidden nav').should('be.visible');
 
             // Click on a navigation link
             cy.get('.md\\:hidden nav a[fragment="projects"]').click();
 
             // Menu should close
-            cy.get('.md\\:hidden nav').should('not.exist');
+            cy.get('#mobile-navigation').should('not.be.visible');
 
             // URL should update
             cy.url().should('include', '#projects');
@@ -389,7 +389,7 @@ describe('Portfolio SPA - E2E Tests', () => {
 
         it('should navigate to section from mobile menu', () => {
             // Open mobile menu
-            cy.get('button[aria-label="Open Menu"]').click();
+            cy.get('button[aria-controls="mobile-navigation"]').click();
 
             // Click About link
             cy.get('.md\\:hidden nav a[fragment="about"]').click();
@@ -400,22 +400,22 @@ describe('Portfolio SPA - E2E Tests', () => {
 
         it('should toggle close icon when menu is open', () => {
             // Open menu
-            cy.get('button[aria-label="Open Menu"]').click();
+            cy.get('button[aria-controls="mobile-navigation"]').click();
 
             // The button should now show X icon (close state)
             // The path with d="M6 18L18 6M6 6l12 12" is the X icon
-            cy.get('button[aria-label="Open Menu"] svg path').should('exist');
+            cy.get('button[aria-label="Close menu"] svg path').should('have.attr', 'd', 'M6 18L18 6M6 6l12 12');
         });
 
         it('should allow theme toggle on mobile', () => {
             // Theme toggle should be visible on mobile
-            cy.get('button[aria-label="Toggle Theme"]').should('be.visible');
+            cy.get('button[data-theme-toggle]').should('be.visible');
 
             // Should work
             cy.get('html').then(($html) => {
                 const initialDarkMode = $html.hasClass('dark');
 
-                cy.get('button[aria-label="Toggle Theme"]').click();
+                cy.get('button[data-theme-toggle]').click();
 
                 if (initialDarkMode) {
                     cy.get('html').should('not.have.class', 'dark');
@@ -482,10 +482,10 @@ describe('Portfolio SPA - E2E Tests', () => {
     describe('Accessibility - Basic Checks', () => {
         it('should have proper aria-labels on interactive elements', () => {
             // Theme toggle button
-            cy.get('button[aria-label="Toggle Theme"]').should('exist');
+            cy.get('button[data-theme-toggle]').should('exist');
 
             // Mobile menu button
-            cy.get('button[aria-label="Open Menu"]').should('exist');
+            cy.get('button[aria-controls="mobile-navigation"]').should('exist');
 
             // Social links in footer
             cy.scrollTo('bottom');
