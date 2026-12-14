@@ -2,9 +2,14 @@ import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
+  {
+    path: '',
+    title: 'Alexsander Lopes Camargos | Data Analysis & Business Intelligence',
+    component: HomeComponent
+  },
   {
     path: 'blog',
+    title: 'Blog | Alexsander Lopes Camargos',
     loadComponent: () => import('./pages/blog/blog').then((m) => m.BlogComponent)
   },
   {
