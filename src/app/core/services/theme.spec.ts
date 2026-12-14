@@ -29,4 +29,22 @@ describe('ThemeService', () => {
     TestBed.flushEffects();
     expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
+
+  it('should update the browser theme color together with the theme', () => {
+    const themeColor = document.createElement('meta');
+    themeColor.name = 'theme-color';
+    document.head.append(themeColor);
+
+    try {
+      service.darkModeSignal.set(true);
+      TestBed.flushEffects();
+      expect(themeColor.content).toBe('#020617');
+
+      service.darkModeSignal.set(false);
+      TestBed.flushEffects();
+      expect(themeColor.content).toBe('#f8fafc');
+    } finally {
+      themeColor.remove();
+    }
+  });
 });
