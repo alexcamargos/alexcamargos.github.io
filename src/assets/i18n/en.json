@@ -4,7 +4,11 @@
         "PROJECTS": "Projects",
         "EXPERTISE": "Expertise",
         "EDUCATION": "Education",
-        "BLOG": "Blog"
+        "BLOG": "Blog",
+        "SKIP_TO_CONTENT": "Skip to main content",
+        "DARK_MODE": "Dark mode",
+        "OPEN_MENU": "Open menu",
+        "CLOSE_MENU": "Close menu"
     },
     "HERO": {
         "TITLE_1": "Translating Data into",

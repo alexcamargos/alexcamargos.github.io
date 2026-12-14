@@ -4,7 +4,11 @@
         "PROJECTS": "Projetos",
         "EXPERTISE": "Competências",
         "EDUCATION": "Formação",
-        "BLOG": "Blog"
+        "BLOG": "Blog",
+        "SKIP_TO_CONTENT": "Pular para o conteúdo",
+        "DARK_MODE": "Modo escuro",
+        "OPEN_MENU": "Abrir menu",
+        "CLOSE_MENU": "Fechar menu"
     },
     "HERO": {
         "TITLE_1": "Traduzindo Dados em",
