@@ -66,7 +66,7 @@ describe('FeaturedSectionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FeaturedSectionComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([])]
+      providers: [provideRouter([{ path: '', component: FeaturedSectionComponent }])]
     }).compileComponents();
 
     fixture = TestBed.createComponent(FeaturedSectionComponent);
@@ -77,7 +77,7 @@ describe('FeaturedSectionComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('deve paginar os artigos e calcular contador acessivel', () => {
+  it('deve paginar os artigos e calcular contador acessivel', async () => {
     fixture.componentRef.setInput('articles', mockArticles);
     fixture.detectChanges();
 
@@ -87,6 +87,7 @@ describe('FeaturedSectionComponent', () => {
     expect(component.canNext()).toBe(true);
 
     component.next();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     expect(component.currentPage()).toBe(1);
@@ -97,6 +98,7 @@ describe('FeaturedSectionComponent', () => {
     expect(component.canNext()).toBe(false);
 
     component.prev();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     expect(component.currentPage()).toBe(0);
