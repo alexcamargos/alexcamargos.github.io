@@ -30,11 +30,18 @@ describe('HeaderComponent', () => {
     expect(component.isMobileMenuOpen()).toBe(false);
   });
 
-  it('should close mobile menu on Escape key', () => {
+  it('should close the mobile menu and restore focus on Escape', () => {
     component.toggleMobileMenu();
+    fixture.detectChanges();
+    const menu = fixture.nativeElement.querySelector('#mobile-navigation') as HTMLElement;
+    const menuButton = fixture.nativeElement.querySelector('button[aria-controls="mobile-navigation"]') as HTMLButtonElement;
+    menu.querySelector('a')!.focus();
+    expect(document.activeElement).toBe(menu.querySelector('a'));
     expect(component.isMobileMenuOpen()).toBe(true);
+
     component.onEscapeKey();
     expect(component.isMobileMenuOpen()).toBe(false);
+    expect(document.activeElement).toBe(menuButton);
   });
 
   it('deve conter o link de navegacao para o blog', () => {
