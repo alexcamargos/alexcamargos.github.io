@@ -34,4 +34,10 @@ export class App {
         safeSetStorageItem('lang', event.lang);
       });
   }
+
+  protected skipToContent(event: MouseEvent, main: HTMLElement): void {
+    event.preventDefault();
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: 'start' });
+  }
 }
