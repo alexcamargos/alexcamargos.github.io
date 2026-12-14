@@ -5,7 +5,7 @@
 [![Angular](https://img.shields.io/badge/Angular-v21-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-v3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Deploy Status](https://img.shields.io/github/actions/workflow/status/alexcamargos/alexcamargos.github.io/deploy.yml?branch=main&style=for-the-badge&label=Deploy)](https://github.com/alexcamargos/alexcamargos.github.io/actions)
+[![Deploy Status](https://img.shields.io/github/actions/workflow/status/alexcamargos/alexcamargos.github.io/deploy.yml?branch=master&style=for-the-badge&label=Deploy)](https://github.com/alexcamargos/alexcamargos.github.io/actions)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 ---
@@ -46,8 +46,8 @@ The original goal was to create a platform that not only listed my work but also
 
 ### Prerequisites
 
-- **Node.js** v20+ (LTS recommended) — [nodejs.org](https://nodejs.org/)
-- **npm** v10+ (comes with Node.js)
+- **Node.js** 24 LTS — [nodejs.org](https://nodejs.org/)
+- **npm** 11 (included with Node.js 24)
 
 ### Quick Start
 
