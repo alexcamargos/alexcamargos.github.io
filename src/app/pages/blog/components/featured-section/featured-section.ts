@@ -1,6 +1,7 @@
-import { Component, ChangeDetectionStrategy, input, signal, computed, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { Article } from '../../../../core/models/article.model';
 import { formatArticleDate } from '../../../../core/utils/date-formatter';
@@ -15,10 +16,18 @@ import { BlogLocale } from '../../blog-locale';
 })
 export class FeaturedSectionComponent {
   private readonly blogLocale = inject(BlogLocale);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly query = toSignal(this.route.queryParamMap, { requireSync: true });
 
   readonly articles = input<Article[]>([]);
-  readonly currentPage = signal<number>(0);
   readonly pageSize = 3;
+  readonly currentPage = computed(() => {
+    const requestedPage = this.query().get('featured') ?? '';
+    if (!/^[1-9]\d*$/.test(requestedPage)) return 0;
+    const lastPage = Math.max(0, Math.ceil(this.articles().length / this.pageSize) - 1);
+    return Math.min(Number(requestedPage) - 1, lastPage);
+  });
 
   readonly visibleArticles = computed(() => {
     const list = this.articles();
@@ -38,17 +47,27 @@ export class FeaturedSectionComponent {
 
   prev(): void {
     if (this.canPrev()) {
-      this.currentPage.update((p) => p - 1);
+      this.navigateToPage(this.currentPage() - 1);
     }
   }
 
   next(): void {
     if (this.canNext()) {
-      this.currentPage.update((p) => p + 1);
+      this.navigateToPage(this.currentPage() + 1);
     }
   }
 
   formatDate(dateStr: string): string {
     return formatArticleDate(dateStr, this.blogLocale.dateLocale());
+  }
+
+  private navigateToPage(page: number): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { featured: page === 0 ? null : page + 1 },
+      queryParamsHandling: 'merge',
+      preserveFragment: true,
+      scroll: 'manual'
+    });
   }
 }

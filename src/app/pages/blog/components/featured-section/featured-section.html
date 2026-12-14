@@ -19,8 +19,8 @@
         <button
           type="button"
           (click)="prev()"
-          [disabled]="!canPrev()"
-          class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-lg leading-none"
+          [attr.aria-disabled]="!canPrev()"
+          class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 aria-disabled:text-slate-500 dark:aria-disabled:text-slate-400 aria-disabled:cursor-not-allowed transition-colors text-lg leading-none"
           [attr.aria-label]="'BLOG.PREV_POSTS' | translate"
         >
           &lsaquo;
@@ -28,8 +28,8 @@
         <button
           type="button"
           (click)="next()"
-          [disabled]="!canNext()"
-          class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-lg leading-none"
+          [attr.aria-disabled]="!canNext()"
+          class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 aria-disabled:text-slate-500 dark:aria-disabled:text-slate-400 aria-disabled:cursor-not-allowed transition-colors text-lg leading-none"
           [attr.aria-label]="'BLOG.NEXT_POSTS' | translate"
         >
           &rsaquo;
@@ -42,7 +42,7 @@
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     @for (article of visibleArticles(); track article.slug) {
       <article
-        class="aor-featured-card group flex flex-col justify-between p-6 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all duration-200"
+        class="aor-featured-card group flex flex-col justify-between p-6 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-[border-color,box-shadow] motion-reduce:transition-none duration-200"
       >
         <div>
           <!-- Data no topo -->
@@ -55,13 +55,13 @@
 
           <!-- Título como link -->
           <h3 class="font-bold text-lg sm:text-xl text-slate-900 dark:text-slate-100 group-hover:text-sky-700 dark:group-hover:text-sky-400 transition-colors line-clamp-2 mb-3">
-            <a [routerLink]="['/blog', article.slug]" class="focus:outline-none focus:underline">
+            <a [routerLink]="['/blog', article.slug]" lang="pt-BR" class="focus-visible:underline">
               {{ article.title }}
             </a>
           </h3>
 
           <!-- Parágrafo de introdução / lead -->
-          <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed mb-6">
+          <p lang="pt-BR" class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed mb-6">
             {{ article.description }}
           </p>
         </div>
