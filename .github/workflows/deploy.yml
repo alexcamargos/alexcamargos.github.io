@@ -10,57 +10,60 @@ name: Deploy Angular to GitHub Pages
 on:
   push:
     branches:
-      - main
       - master
-      - feature/v1-angular-rewrite
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
-  group: 'pages'
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   # ==========================================================================
   # JOB: Build e Testes
   # ==========================================================================
   build:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      article-slugs: ${{ steps.article-slugs.outputs.slugs }}
 
     steps:
       - name: Checkout do repositorio
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
+        uses: actions/checkout@v7
 
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
+      - name: Auditoria de dependencias
+        run: |
+          npm audit --omit=dev --audit-level=high
+          npm audit --audit-level=critical
+
       - name: Instalacao de dependencias
-        run: npm ci
+        run: npm ci --no-audit
 
       - name: Execucao de testes unitarios
-        run: npm test
-
-      - name: Geracao do indice de artigos
-        run: npm run posts:index
+        run: npm test -- --watch=false
 
       - name: Sincronizacao de artigos com o Dev.to
-        if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-        run: node scripts/sync-devto.js
+        run: |
+          if [[ -z "${DEVTO_API_KEY//[[:space:]]/}" ]]; then
+            printf '%s\n' 'Sincronização com o Dev.to pulada. O segredo DEVTO_API_KEY está vazio ou indisponível.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            npm run devto:sync
+          fi
 
       - name: Commit e push de novos devto_id
-        if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -77,17 +80,20 @@ jobs:
       - name: Build de producao
         run: npm run build
 
-      - name: Correcao de roteamento SPA (404.html)
-        run: cp dist/alcamargos-portfolio/browser/index.html dist/alcamargos-portfolio/browser/404.html
+      - name: Verificacao das rotas publicadas
+        run: npm run test:pages
 
-      - name: Criacao do arquivo CNAME
-        run: echo "alcamargos.com" > dist/alcamargos-portfolio/browser/CNAME
+      - name: Listar artigos publicados no artefato
+        id: article-slugs
+        run: |
+          slugs=$(jq -c '[.[] | select(.published == true) | .slug | @uri]' dist/alcamargos-portfolio/browser/assets/content/articles.json)
+          printf 'slugs=%s\n' "$slugs" >> "$GITHUB_OUTPUT"
 
       - name: Setup GitHub Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
 
       - name: Upload do artefato de build
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist/alcamargos-portfolio/browser
 
@@ -95,6 +101,9 @@ jobs:
   # JOB: Deploy
   # ==========================================================================
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -105,4 +114,31 @@ jobs:
     steps:
       - name: Deploy para GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+
+  verify:
+    runs-on: ubuntu-latest
+    needs: [build, deploy]
+    steps:
+      - name: Verificar acesso direto ao blog publicado
+        shell: bash
+        env:
+          ARTICLE_SLUGS: ${{ needs.build.outputs.article-slugs }}
+        run: |
+          site=https://alcamargos.com
+          curl_options=(--fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 3 --max-time 10)
+
+          check_route() {
+            local url="$1"
+            local status
+            if ! status=$(curl "${curl_options[@]}" --output /dev/null --write-out '%{http_code}' "$url") || [[ "$status" != 200 ]]; then
+              printf '::error::Falha ao verificar %s (HTTP %s).\n' "$url" "$status"
+              return 1
+            fi
+          }
+
+          check_route "$site/blog/"
+          jq -nr --argjson slugs "$ARTICLE_SLUGS" '$slugs[]' |
+            while IFS= read -r slug; do
+              check_route "$site/blog/$slug/"
+            done
