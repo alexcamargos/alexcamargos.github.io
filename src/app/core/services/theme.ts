@@ -1,4 +1,5 @@
-import { Injectable, signal, effect } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Injectable, signal, effect, inject } from '@angular/core';
 import { safeGetStorageItem, safeSetStorageItem } from '../utils/safe-storage';
 
 @Injectable({
@@ -6,10 +7,11 @@ import { safeGetStorageItem, safeSetStorageItem } from '../utils/safe-storage';
 })
 export class ThemeService {
   public darkModeSignal = signal<boolean>(false);
+  private readonly document = inject(DOCUMENT);
 
   constructor() {
     const savedTheme = safeGetStorageItem('theme');
-    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia?.('(prefers-color-scheme: dark)')?.matches)) {
+    if (savedTheme === 'dark' || (!savedTheme && this.document.defaultView?.matchMedia?.('(prefers-color-scheme: dark)')?.matches)) {
       this.darkModeSignal.set(true);
     } else {
       this.darkModeSignal.set(false);
@@ -25,12 +27,9 @@ export class ThemeService {
   }
 
   private applyTheme(isDark: boolean): void {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-      safeSetStorageItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      safeSetStorageItem('theme', 'light');
-    }
+    this.document.documentElement.classList.toggle('dark', isDark);
+    const themeColor = this.document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = isDark ? '#020617' : '#f8fafc';
+    safeSetStorageItem('theme', isDark ? 'dark' : 'light');
   }
 }
