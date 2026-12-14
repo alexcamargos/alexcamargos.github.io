@@ -10,11 +10,11 @@
     <!-- Coluna 2 (expansiva): Título do artigo e resumo do texto -->
     <div class="flex-1 min-w-0">
       <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 group-hover:text-sky-700 dark:group-hover:text-sky-400 transition-colors">
-        <a [routerLink]="['/blog', article().slug]" class="focus:outline-none focus:underline">
+        <a [routerLink]="['/blog', article().slug]" lang="pt-BR" class="focus-visible:underline">
           {{ article().title }}
         </a>
       </h3>
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mt-1 leading-relaxed">
+      <p lang="pt-BR" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mt-1 leading-relaxed">
         {{ article().description }}
       </p>
     </div>
