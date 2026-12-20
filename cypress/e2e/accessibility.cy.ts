@@ -22,7 +22,12 @@ describe('Navegação acessível', () => {
   });
 
   it('conserva foco e histórico ao paginar os destaques', () => {
+    cy.intercept(
+      { method: 'GET', pathname: '/assets/content/articles.json' },
+      { fixture: 'blog-catalog.json' }
+    ).as('blogCatalog');
     cy.visit('/blog?featured=2');
+    cy.wait('@blogCatalog');
     cy.title().should('equal', 'Blog | Alexsander Lopes Camargos');
     cy.get('.aor-featured [aria-live]').should('contain.text', '4 of 4');
     cy.get('button[aria-label="Previous articles"]').click();
