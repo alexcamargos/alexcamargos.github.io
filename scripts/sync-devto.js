@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 
-const ARTICLES_DIR = path.resolve(__dirname, '../src/assets/content/articles');
+const ARTICLES_DIR = path.resolve(__dirname, '../articles');
 const BASE_CANONICAL_URL = 'https://alcamargos.com/blog';
 const DEVTO_API_BASE = 'https://dev.to/api/articles';
 

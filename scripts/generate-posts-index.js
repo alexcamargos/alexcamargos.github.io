@@ -2,7 +2,7 @@
 
 /**
  * Script de indexação e pré-processamento de artigos para o blog estático.
- * Lê todos os arquivos Markdown em src/assets/content/articles/, valida o frontmatter
+ * Lê todos os arquivos Markdown em articles/, valida o frontmatter
  * e gera o catálogo consolidado em src/assets/content/articles.json.
  */
 
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 
-const ARTICLES_DIR = path.resolve(__dirname, '../src/assets/content/articles');
+const ARTICLES_DIR = path.resolve(__dirname, '../articles');
 const OUTPUT_FILE = path.resolve(__dirname, '../src/assets/content/articles.json');
 const BASE_CANONICAL_URL = 'https://alcamargos.com/blog';
 
@@ -48,28 +48,28 @@ function validateFrontmatter(data, filename) {
   }
 }
 
-function generateIndex() {
-  if (!fs.existsSync(ARTICLES_DIR)) {
-    fs.mkdirSync(ARTICLES_DIR, { recursive: true });
-    console.log(`[Posts Indexer] Diretório criado: ${ARTICLES_DIR}`);
+function generateIndex({ articlesDir = ARTICLES_DIR, outputFile = OUTPUT_FILE } = {}) {
+  if (!fs.existsSync(articlesDir)) {
+    fs.mkdirSync(articlesDir, { recursive: true });
+    console.log(`[Posts Indexer] Diretório criado: ${articlesDir}`);
   }
 
-  const files = fs.readdirSync(ARTICLES_DIR).filter((file) => file.endsWith('.md'));
+  const files = fs.readdirSync(articlesDir).filter((file) => file.endsWith('.md'));
 
   if (files.length === 0) {
-    console.warn(`[Posts Indexer] Nenhum artigo (.md) encontrado em ${ARTICLES_DIR}. Gerando catálogo vazio.`);
-    const outputDir = path.dirname(OUTPUT_FILE);
+    console.warn(`[Posts Indexer] Nenhum artigo (.md) encontrado em ${articlesDir}. Gerando catálogo vazio.`);
+    const outputDir = path.dirname(outputFile);
     if (!fs.existsSync(outputDir)) {
       fs.mkdirSync(outputDir, { recursive: true });
     }
-    fs.writeFileSync(OUTPUT_FILE, JSON.stringify([], null, 2), 'utf-8');
+    fs.writeFileSync(outputFile, JSON.stringify([], null, 2), 'utf-8');
     return;
   }
 
   const articles = [];
 
   for (const file of files) {
-    const filePath = path.join(ARTICLES_DIR, file);
+    const filePath = path.join(articlesDir, file);
     const fileContent = fs.readFileSync(filePath, 'utf-8');
     const parsed = matter(fileContent);
 
@@ -100,18 +100,28 @@ function generateIndex() {
   // Ordenação cronológica decrescente (mais recentes primeiro)
   articles.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  const outputDir = path.dirname(OUTPUT_FILE);
+  const outputDir = path.dirname(outputFile);
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true });
   }
 
-  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(articles, null, 2), 'utf-8');
+  fs.writeFileSync(outputFile, JSON.stringify(articles, null, 2), 'utf-8');
 
   const publishedCount = articles.filter((a) => a.published).length;
   const featuredCount = articles.filter((a) => a.featured).length;
 
-  console.log(`[Posts Indexer] Catálogo gerado com sucesso: ${OUTPUT_FILE}`);
+  console.log(`[Posts Indexer] Catálogo gerado com sucesso: ${outputFile}`);
   console.log(`[Posts Indexer] Total: ${articles.length} | Publicados: ${publishedCount} | Destaques: ${featuredCount}`);
 }
 
-generateIndex();
+if (require.main === module) {
+  generateIndex();
+}
+
+module.exports = {
+  ARTICLES_DIR,
+  OUTPUT_FILE,
+  calculateReadingTime,
+  validateFrontmatter,
+  generateIndex
+};

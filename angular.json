@@ -28,7 +28,12 @@
                 "glob": "**/*",
                 "input": "public"
               },
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "**/*.md",
+                "input": "articles",
+                "output": "assets/content/articles"
+              }
             ],
             "styles": [
               "node_modules/prismjs/themes/prism-tomorrow.min.css",
