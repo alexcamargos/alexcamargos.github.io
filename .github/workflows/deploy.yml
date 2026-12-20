@@ -67,8 +67,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain src/assets/content/articles/)" ]; then
-            git add src/assets/content/articles/
+          if [ -n "$(git status --porcelain articles/)" ]; then
+            git add articles/
             node scripts/generate-posts-index.js
             git add src/assets/content/articles.json
             git commit -m "chore(blog): atualizar devto_id dos artigos sincronizados [skip ci]"
