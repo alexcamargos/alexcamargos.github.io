@@ -29,3 +29,21 @@
 - **Decisão:** Centralizar leitura e escrita em `src/app/core/utils/safe-storage.ts` (`safeGetStorageItem` e `safeSetStorageItem`), retornando `null`/`false` quando o storage está ausente, incompleto ou lança erro.
 - **Alternativas descartadas:** Injetar mock global de `localStorage` apenas no setup de testes (mascararia o risco real em produção/SSR).
 - **Consequência:** Suíte SPA estabilizada em 44/44 testes passando (`exit 0`) tanto em Node 20 quanto em Node 26+, e proteção nativa em produção.
+
+### 2026-12-12 — Hero Editorial e Retrato Único por Layout
+- **Contexto:** O hero legado simulava uma janela de IDE com animação de digitação em Python e concorria visualmente com a seção Sobre, além de apontar o CTA de currículo para fora do destino web atual.
+- **Decisão:** Substituir o hero por uma composição editorial com `h1` em dois pesos (`300`/`800`), retrato responsivo em WebP (`hero-portrait-560.webp` e `hero-portrait-832.webp`, com fallback `hero-portrait.png`) encostado às bordas esquerda e inferior em paisagem `>= 1024px`, e exibição exclusiva da foto `sobre.webp`/`sobre.png` na seção Sobre em modo retrato ou abaixo de `1024px`. Direcionar o CTA secundário para `https://alcamargos.com/curriculo/`.
+- **Alternativas descartadas:** Manter a simulação de IDE ou renderizar dois retratos simultâneos em desktop (redundância visual e peso adicional de carregamento).
+- **Consequência:** Apenas um retrato é exibido por layout, a ação primária permanece acima da dobra nos viewports validados em `cypress/e2e/spec.cy.ts` e o carregamento do retrato do hero usa `fetchpriority="high"` e `loading="eager"`.
+
+### 2026-12-14 — Entradas Estáticas para o GitHub Pages e Pipeline sob Node 24
+- **Contexto:** Em hospedagem estática no GitHub Pages, o acesso direto a `/blog` ou `/blog/<slug>` depende de entradas HTML correspondentes; além disso, o pipeline precisava operar sob Node.js 24 com verificação automática de segurança e rotas publicadas.
+- **Decisão:** Executar `scripts/generate-pages-entries.js` no `postbuild` para gerar `blog/index.html`, `blog/<slug>/index.html` (somente para artigos com `published: true`) e `404.html`, validar o artefato com `npm run test:pages` (`scripts/verify-pages-output.test.js`), atualizar `.github/workflows/deploy.yml` para Node.js 24 com `npm audit` (bloqueando vulnerabilidades altas/críticas em produção e críticas no total) e checar HTTP `200` no blog e em cada artigo publicado após o deploy.
+- **Alternativas descartadas:** Depender exclusivamente do fallback `404.html` para rotas publicadas (retornaria status HTTP `404` em acessos diretos e indexadores).
+- **Consequência:** Rotas publicadas do blog passam a responder HTTP `200` diretamente no GitHub Pages, enquanto rascunhos não ganham entrada estática no artefato.
+
+### 2026-12-14 — Navegação Acessível, Paginação de Destaques na URL e Tema do Navegador
+- **Contexto:** A auditoria de acessibilidade e experiência apontou ausência de atalho para o conteúdo principal, perda de foco ao fechar o menu móvel com `Escape`, controles sem tradução/estado ARIA, paginação de destaques apenas em memória, falta de marcação `lang="pt-BR"` nos textos editoriais dos artigos e `theme-color` estática.
+- **Decisão:** Adicionar `skip-link` focado no primeiro `Tab`, restaurar o foco ao botão do menu ao pressionar `Escape`, traduzir os controles de navegação com `aria-pressed`/`aria-expanded`, sincronizar a paginação de destaques via query param `?featured=` (mantendo URL limpa na página 1 e foco no botão ao atingir o limite), marcar título/resumo/corpo dos artigos com `lang="pt-BR"`, definir títulos de aba por rota e sincronizar `meta[name="theme-color"]` e `color-scheme` com o tema ativo.
+- **Alternativas descartadas:** Manter paginação de destaques em estado local (impossibilita compartilhamento de link e uso do histórico do navegador).
+- **Consequência:** Fluxos de teclado, histórico e idioma editorial passam a ser cobertos por `cypress/e2e/accessibility.cy.ts`, `header.spec.ts` e `theme.spec.ts`.
