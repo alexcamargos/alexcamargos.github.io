@@ -16,9 +16,9 @@ export class ProjectService {
         title: 'PROJECTS.P1.TITLE',
         shortDescription: 'PROJECTS.P1.SHORT_DESC',
         businessImpact: 'PROJECTS.P1.IMPACT',
-        techStack: ['LangGraph', 'Python', 'LLMs', 'NetworkX'],
+        techStack: ['Python', 'DuckDB', 'PyArrow', 'SciPy', 'FastAPI', 'Streamlit', 'Pydantic', 'Pytest'],
         links: {
-          github: 'https://github.com/alexcamargos/nexus-equitygraph'
+          github: 'https://github.com/alexcamargos/horizonte_eleitoral'
         }
       },
       {
@@ -26,9 +26,9 @@ export class ProjectService {
         title: 'PROJECTS.P2.TITLE',
         shortDescription: 'PROJECTS.P2.SHORT_DESC',
         businessImpact: 'PROJECTS.P2.IMPACT',
-        techStack: ['RAG', 'Vector DB', 'OpenAI API', 'Streamlit'],
+        techStack: ['Python', 'Scikit-learn', 'XGBoost', 'Statsmodels', 'SHAP', 'Optuna', 'Pandera'],
         links: {
-          github: 'https://github.com/alexcamargos/Lastro.AI'
+          github: 'https://github.com/alexcamargos/tcc-credit-union-ews-pearls'
         }
       },
       {
@@ -36,7 +36,7 @@ export class ProjectService {
         title: 'PROJECTS.P3.TITLE',
         shortDescription: 'PROJECTS.P3.SHORT_DESC',
         businessImpact: 'PROJECTS.P3.IMPACT',
-        techStack: ['Python', 'Selenium', 'Polars', 'DuckDB', 'Pandera'],
+        techStack: ['Python', 'Polars', 'DuckDB', 'dbt', 'Selenium', 'Pandera', 'Pydantic', 'PyPI'],
         links: {
           github: 'https://github.com/alexcamargos/bacen-ifdata-scraper',
           live: 'https://pypi.org/project/bacen-ifdata-scraper/'
@@ -47,10 +47,10 @@ export class ProjectService {
         title: 'PROJECTS.P4.TITLE',
         shortDescription: 'PROJECTS.P4.SHORT_DESC',
         businessImpact: 'PROJECTS.P4.IMPACT',
-        techStack: ['Python', 'API Development', 'PyPI', 'Open Source'],
+        techStack: ['Python', 'Polars', 'Statsmodels', 'SciPy', 'Plotly', 'Streamlit', 'Pydantic', 'Pytest'],
         links: {
-          github: 'https://github.com/alexcamargos/pysgs-bcb',
-          live: 'https://pypi.org/project/pysgs-bcb/'
+          github: 'https://github.com/alexcamargos/margem_eleitoral',
+          live: 'https://margemeleitoral.streamlit.app/'
         }
       },
       {
@@ -58,9 +58,10 @@ export class ProjectService {
         title: 'PROJECTS.P5.TITLE',
         shortDescription: 'PROJECTS.P5.SHORT_DESC',
         businessImpact: 'PROJECTS.P5.IMPACT',
-        techStack: ['Python', 'Pandas', 'Web Scraping', 'Microservices'],
+        techStack: ['Python', 'Requests', 'BeautifulSoup', 'Web Scraping', 'Pytest', 'PyPI'],
         links: {
-          github: 'https://github.com/alexcamargos/pyFundamentus'
+          github: 'https://github.com/alexcamargos/pyFundamentus',
+          live: 'https://pypi.org/project/pyfundamentus/'
         }
       },
       {
@@ -68,9 +69,10 @@ export class ProjectService {
         title: 'PROJECTS.P6.TITLE',
         shortDescription: 'PROJECTS.P6.SHORT_DESC',
         businessImpact: 'PROJECTS.P6.IMPACT',
-        techStack: ['Time Series', 'Statsmodels', 'Scikit-Learn', 'Jupyter'],
+        techStack: ['Python', 'API Development', 'PyPI', 'Open Source'],
         links: {
-          github: 'https://github.com/alexcamargos/EconomicAnalysis'
+          github: 'https://github.com/alexcamargos/pysgs-bcb',
+          live: 'https://pypi.org/project/pysgs-bcb/'
         }
       }
     ];
