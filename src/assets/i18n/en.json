@@ -23,55 +23,60 @@
     },
     "SKILLS": {
         "TITLE": "Technical Skills",
-        "LANGUAGES_TOOLS": "Languages & Tools",
-        "MODELING_ML": "Modeling & Machine Learning",
-        "VISUALIZATION_STORYTELLING": "Data Visualization & Storytelling",
-        "ENGINEERING_DB": "Engineering & Databases",
-        "CLOUD_PIPELINES": "Cloud & Data Pipelines",
+        "DS_ML": "Data Science & Machine Learning",
+        "ENGINEERING_ARCH": "Data Engineering & Architecture",
+        "BI_VIZ": "Business Intelligence & Visualization",
+        "QUALITY_GOVERNANCE": "Quality, Governance & Business",
         "SUB": {
-            "LANGUAGES": "Languages",
-            "PROCESSING_LIBS": "Processing Libraries",
-            "VIZ_LIBS": "Visualization Libraries",
-            "BI": "Business Intelligence",
-            "LIBRARIES": "Libraries",
-            "TECHNIQUES": "Techniques",
-            "MODEL_VALIDATION": "Model Validation",
-            "BI_TOOLS": "BI Tools",
-            "CODE_DASHBOARDS": "Code Dashboards",
-            "SQL_DBS": "SQL Databases",
-            "NOSQL_DBS": "NoSQL Databases",
-            "ACCESS_TOOLS": "Access Tools",
-            "CLOUD_PLATFORMS": "Cloud Platforms",
-            "DATA_PLATFORMS": "Data Platforms",
-            "DEPLOYMENT": "Deployment"
+            "LIBRARIES": "Language & Libraries",
+            "MODELING_VALIDATION": "Modeling & Validation",
+            "PIPELINES_STORAGE": "Pipelines & Storage",
+            "QUALITY_APIS": "Data Quality, APIs & Automation",
+            "BI_AUTOMATION": "BI & Process Automation",
+            "VISUAL_ANALYTICS": "Analytical Apps & Communication",
+            "ENGINEERING_PRACTICES": "Engineering & Practices",
+            "GOVERNANCE_DOMAIN": "Governance & Financial Domain"
         },
         "TAGS": {
-            "CLASSIFICATION": "Classification",
-            "REGRESSION": "Regression",
-            "CLUSTERING": "Clustering",
-            "CROSS_VALIDATION": "Cross-validation",
-            "PERFORMANCE_METRICS": "Performance Metrics (Accuracy, Precision, Recall, F1-Score, AUC-ROC)",
+            "TIME_SERIES": "Time Series",
+            "BAYESIAN_MRP": "Bayesian Modeling (MRP)",
+            "MONTE_CARLO": "Monte Carlo Simulation",
+            "TEMPORAL_VALIDATION": "Temporal Validation & AUC-ROC",
+            "STAR_SCHEMA": "Dimensional Modeling (Star Schema)",
             "DATA_STORYTELLING": "Data Storytelling",
-            "STAKEHOLDER_COMM": "Stakeholder Communication"
+            "KPIS_OKRS": "KPIs & OKRs",
+            "LGPD": "Data Governance (LGPD)",
+            "RISK_CONTROLS": "Risk Management & Controls",
+            "BACEN_COSIF": "Financial Regulation (BACEN / COSIF)",
+            "ECON_FIN_ANALYSIS": "Economic & Financial Analysis"
         }
     },
     "EDUCATION": {
         "TITLE": "Education",
         "IN_PROGRESS": "In Progress",
-        "MBA_DS": "MBA in Data Science and Analytics",
-        "POS_STATS": "Postgraduate in Applied Statistics",
+        "MBA_DS": "MBA in Data Science & Analytics",
+        "POS_STATS": "Postgraduate Diploma in Applied Statistics",
         "MBA_BI": "MBA in Business Intelligence",
-        "BSC_ECON": "B.Sc. in Economics",
-        "BSC_ADMIN": "B.Sc. in Business Administration",
-        "USP": "USP/Esalq",
+        "BSC_ECON": "B.A. in Economics",
+        "BSC_ADMIN": "B.B.A. in Business Administration",
+        "USP": "USP/ESALQ (University of São Paulo)",
         "ANHANGUERA": "Anhanguera Educacional",
-        "UNICESUMAR": "Universidade Cesumar",
+        "UNICESUMAR": "UniCesumar",
         "UNINTER": "UNINTER International University Center"
     },
     "ABOUT_SECTION": {
         "TITLE": "About Me",
-        "HOOK": "I have a background in economics and over 15 years of leadership experience. I use data science and engineering to make sense of market volatility and turn the results of complex models into strategic decisions. I focus on business problems where those decisions can give a company a competitive edge.",
-        "HUMAN": "Outside my projects, I read research on large language models, revisit econometrics, and follow market trends over coffee. Staying curious helps me question assumptions and look for solutions that hold up as conditions change."
+        "HOOK": "I work end-to-end across Data Science, Data Engineering, and Business Intelligence in the cooperative financial sector. I combine training in Economics, Business Administration, and Applied Statistics with reproducible engineering in Python, SQL, Polars, DuckDB, dbt, and Power BI to deliver ETL/ELT pipelines, predictive models, and executive analytics.",
+        "HUMAN": "My background pairs data governance (LGPD), risk management, and internal controls with auditable open-source projects on GitHub and published PyPI packages. I am currently deepening statistical modeling and Machine Learning through the MBA in Data Science & Analytics at USP/ESALQ.",
+        "IMPACT": {
+            "TITLE": "Key measurable business impact",
+            "ACQUISITION_LABEL": "Client acquisition",
+            "ACQUISITION_DESC": "Customer segmentation built from scratch for targeted campaigns",
+            "AUTOMATION_LABEL": "Critical reporting time",
+            "AUTOMATION_DESC": "Automated check clearing and return monitoring with Power Query and Excel",
+            "COMPLIANCE_LABEL": "Daily AML/CFT control",
+            "COMPLIANCE_DESC": "Financial compliance automation with Power Automate, regardless of volume"
+        }
     },
     "PROJECTS_SECTION": {
         "TITLE": "Selected Work"
@@ -83,34 +88,34 @@
     },
     "PROJECTS": {
         "P1": {
-            "TITLE": "Nexus Equity Graph",
-            "SHORT_DESC": "A multi-agent AI system that uses LangGraph to carry out financial analysis autonomously.",
-            "IMPACT": "The system coordinates specialized agents to analyze stock market data. It cut fundamental analysis time by 95%."
+            "TITLE": "Horizonte Eleitoral",
+            "SHORT_DESC": "Real-time Brazilian presidential election projection platform combining Multilevel Regression with Poststratification (MRP), adaptive Bayesian shrinkage, and Monte Carlo simulations.",
+            "IMPACT": "Validated across 499,206 official TSE polling sections (0.06 pp MAE at 2% counted), with sub-0.8s columnar loads and 183 automated tests."
         },
         "P2": {
-            "TITLE": "Lastro.AI",
-            "SHORT_DESC": "Uses retrieval-augmented generation (RAG) to analyze unstructured documents.",
-            "IMPACT": "The system extracts information from complex PDF contracts with high accuracy."
+            "TITLE": "Credit Union Insolvency Prediction (EWS · PEARLS)",
+            "SHORT_DESC": "USP/ESALQ MBA thesis building a reproducible supervised Machine Learning pipeline on public Central Bank COSIF/IF.data filings (2000–2024).",
+            "IMPACT": "Combines PEARLS financial feature engineering, out-of-time temporal validation, and SHAP explainability (XAI) for prudential early warning."
         },
         "P3": {
             "TITLE": "Bacen IF.data AutoScraper & Data Manager",
-            "SHORT_DESC": "An end-to-end ETL pipeline for the Central Bank of Brazil’s IF.data, built with Selenium, Polars, and DuckDB.",
-            "IMPACT": "A reliable, fully automated OLAP pipeline replaced days of manual reporting and sped up BI and financial analysis."
+            "SHORT_DESC": "End-to-end ETL/ELT pipeline (published on PyPI) automating extraction, cleaning, schema validation, and loading of Central Bank IF.data quarterly reports.",
+            "IMPACT": "Delivers DuckDB OLAP storage and dbt Star Schema dimensional models ready for BI, replacing manual regulatory reporting workflows."
         },
         "P4": {
-            "TITLE": "PySGS SDK",
-            "SHORT_DESC": "An official-grade Python wrapper for the Central Bank’s Time Series Management System.",
-            "IMPACT": "This open-source tool makes more than 20,000 economic indicators easier to access for Brazil’s data science community."
+            "TITLE": "Margem Eleitoral",
+            "SHORT_DESC": "Deployed interactive application for Data Storytelling and statistical auditing of official TSE-registered election polls.",
+            "IMPACT": "Combines an exponentially weighted dynamic aggregator, Total Survey Error decomposition, and pollster house-effect benchmarking."
         },
         "P5": {
-            "TITLE": "PyFundamentus API",
-            "SHORT_DESC": "A high-performance API for accessing B3 market fundamentals.",
-            "IMPACT": "It made financial valuations easier to access for thousands of users and helped them base investment strategies on data."
+            "TITLE": "Python Fundamentus (pyFundamentus)",
+            "SHORT_DESC": "Open-source Python package published on PyPI that extracts and structures fundamental indicators, valuation multiples, and financial statements for B3-listed equities.",
+            "IMPACT": "Includes request caching and automated tests (16 GitHub stars and 5 forks), streamlining quantitative equity analysis in Python."
         },
         "P6": {
-            "TITLE": "Economic Intelligence Suite",
-            "SHORT_DESC": "Predictive models for Brazilian macroeconomic indicators, including GDP and the Selic rate.",
-            "IMPACT": "ARIMA and machine learning models forecast economic trends with high precision. The forecasts support strategic planning."
+            "TITLE": "PySGS SDK",
+            "SHORT_DESC": "Python wrapper published on PyPI for the Central Bank of Brazil’s Time Series Management System (SGS).",
+            "IMPACT": "Makes more than 20,000 economic time series easier to access for Brazil’s data science community."
         }
     },
     "BLOG": {

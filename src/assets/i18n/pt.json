@@ -23,55 +23,60 @@
     },
     "SKILLS": {
         "TITLE": "Competências técnicas",
-        "LANGUAGES_TOOLS": "Linguagens & Ferramentas",
-        "MODELING_ML": "Modelagem & Machine Learning",
-        "VISUALIZATION_STORYTELLING": "Visualização de Dados & Storytelling",
-        "ENGINEERING_DB": "Engenharia & Banco de Dados",
-        "CLOUD_PIPELINES": "Cloud & Pipelines de Dados",
+        "DS_ML": "Ciência de Dados & Machine Learning",
+        "ENGINEERING_ARCH": "Engenharia de Dados & Arquitetura",
+        "BI_VIZ": "Business Intelligence & Visualização",
+        "QUALITY_GOVERNANCE": "Qualidade, Governança & Negócio",
         "SUB": {
-            "LANGUAGES": "Linguagens",
-            "PROCESSING_LIBS": "Bibliotecas de Processamento",
-            "VIZ_LIBS": "Bibliotecas de Visualização",
-            "BI": "Business Intelligence",
-            "LIBRARIES": "Bibliotecas",
-            "TECHNIQUES": "Técnicas",
-            "MODEL_VALIDATION": "Validação de Modelos",
-            "BI_TOOLS": "Ferramentas de BI",
-            "CODE_DASHBOARDS": "Dashboards via Código",
-            "SQL_DBS": "Bancos de Dados SQL",
-            "NOSQL_DBS": "Bancos de Dados NoSQL",
-            "ACCESS_TOOLS": "Ferramentas de Acesso",
-            "CLOUD_PLATFORMS": "Plataformas em Nuvem",
-            "DATA_PLATFORMS": "Plataformas de Dados",
-            "DEPLOYMENT": "Deploy & Infraestrutura"
+            "LIBRARIES": "Linguagem & Bibliotecas",
+            "MODELING_VALIDATION": "Modelagem & Validação",
+            "PIPELINES_STORAGE": "Pipelines & Armazenamento",
+            "QUALITY_APIS": "Qualidade, APIs & Automação",
+            "BI_AUTOMATION": "BI & Automação Corporativa",
+            "VISUAL_ANALYTICS": "Apps Analíticos & Comunicação",
+            "ENGINEERING_PRACTICES": "Engenharia & Métodos",
+            "GOVERNANCE_DOMAIN": "Governança & Domínio Financeiro"
         },
         "TAGS": {
-            "CLASSIFICATION": "Classificação",
-            "REGRESSION": "Regressão",
-            "CLUSTERING": "Clusterização",
-            "CROSS_VALIDATION": "Validação Cruzada",
-            "PERFORMANCE_METRICS": "Métricas de Desempenho (Acurácia, Precisão, Recall, F1-Score, AUC-ROC)",
+            "TIME_SERIES": "Séries Temporais",
+            "BAYESIAN_MRP": "Modelagem Bayesiana (MRP)",
+            "MONTE_CARLO": "Simulação de Monte Carlo",
+            "TEMPORAL_VALIDATION": "Validação Temporal & AUC-ROC",
+            "STAR_SCHEMA": "Modelagem Dimensional (Star Schema)",
             "DATA_STORYTELLING": "Data Storytelling",
-            "STAKEHOLDER_COMM": "Comunicação com Stakeholders"
+            "KPIS_OKRS": "KPIs & OKRs",
+            "LGPD": "Governança de Dados (LGPD)",
+            "RISK_CONTROLS": "Gestão de Riscos & Controles",
+            "BACEN_COSIF": "Regulação Financeira (BACEN / COSIF)",
+            "ECON_FIN_ANALYSIS": "Análise Econômico-Financeira"
         }
     },
     "EDUCATION": {
         "TITLE": "Formação Acadêmica",
         "IN_PROGRESS": "Em Andamento",
         "MBA_DS": "MBA em Data Science e Analytics",
-        "POS_STATS": "Pós-Graduação em Estatística Aplicada",
+        "POS_STATS": "Pós-Graduação Lato Sensu em Estatística Aplicada",
         "MBA_BI": "MBA em Business Intelligence",
         "BSC_ECON": "Bacharelado em Ciências Econômicas",
         "BSC_ADMIN": "Bacharelado em Administração",
-        "USP": "USP/Esalq",
+        "USP": "USP/ESALQ (Universidade de São Paulo)",
         "ANHANGUERA": "Anhanguera Educacional",
-        "UNICESUMAR": "Universidade Cesumar",
-        "UNINTER": "Centro Universitário Internacional UNINTER"
+        "UNICESUMAR": "UniCesumar",
+        "UNINTER": "UNINTER Centro Universitário Internacional"
     },
     "ABOUT_SECTION": {
         "TITLE": "Sobre mim",
-        "HOOK": "Tenho formação em Economia e 15 anos de experiência em liderança. Uso ciência de dados para interpretar a volatilidade do mercado e traduzir o que modelos complexos mostram em decisões estratégicas. O objetivo é resolver problemas de negócio que afetam a competitividade.",
-        "HUMAN": "Fora dos projetos, leio sobre avanços em modelos de linguagem (LLMs), revisito a econometria e acompanho as tendências do mercado com um café. Essa curiosidade me leva a questionar premissas e a buscar soluções que funcionem quando as condições mudam."
+        "HOOK": "Atuo ponta a ponta em Ciência de Dados, Engenharia de Dados e Business Intelligence no setor financeiro cooperativo. Combino formação em Economia, Administração e Estatística Aplicada com engenharia reproduzível em Python, SQL, Polars, DuckDB, dbt e Power BI para entregar pipelines ETL/ELT, modelos preditivos e indicadores executivos.",
+        "HUMAN": "Minha trajetória une governança de dados (LGPD), gestão de riscos e controles internos à construção de projetos auditáveis no GitHub e pacotes publicados no PyPI. Hoje aprofundo modelagem estatística e Machine Learning no MBA em Data Science e Analytics da USP/ESALQ.",
+        "IMPACT": {
+            "TITLE": "Principais resultados mensuráveis",
+            "ACQUISITION_LABEL": "Aquisição de clientes",
+            "ACQUISITION_DESC": "Segmentação de clientes criada do zero para campanhas direcionadas",
+            "AUTOMATION_LABEL": "Tempo em relatórios críticos",
+            "AUTOMATION_DESC": "Automação do monitoramento de cheques com Power Query e Excel",
+            "COMPLIANCE_LABEL": "Controle diário PLD/FT",
+            "COMPLIANCE_DESC": "Automação de compliance financeiro com Power Automate, independente do volume"
+        }
     },
     "PROJECTS_SECTION": {
         "TITLE": "Projetos selecionados"
@@ -83,34 +88,34 @@
     },
     "PROJECTS": {
         "P1": {
-            "TITLE": "Nexus Equity Graph",
-            "SHORT_DESC": "Sistema multiagente de IA que usa LangGraph para fazer análise financeira de forma autônoma.",
-            "IMPACT": "O sistema coordena agentes especializados para analisar dados do mercado de ações. Com ele, o tempo de análise fundamentalista caiu 95%."
+            "TITLE": "Horizonte Eleitoral",
+            "SHORT_DESC": "Plataforma de projeção presidencial em tempo real com Regressão Multinível com Pós-Estratificação (MRP), encolhimento bayesiano adaptativo e simulações de Monte Carlo.",
+            "IMPACT": "Validada em 499.206 seções reais do TSE (MAE de 0,06 p.p. com 2% apurado), com carga colunar em menos de 0,8s e 183 testes automatizados."
         },
         "P2": {
-            "TITLE": "Lastro.AI",
-            "SHORT_DESC": "Usa geração aumentada por recuperação (RAG) para analisar documentos não estruturados.",
-            "IMPACT": "O sistema extrai informações de contratos complexos em PDF com alta precisão."
+            "TITLE": "Predição de Insolvência em Cooperativas (EWS · PEARLS)",
+            "SHORT_DESC": "Sistema de alerta precoce (TCC MBA USP/ESALQ) com pipeline reproduzível de Machine Learning supervisionado sobre dados públicos COSIF/IF.data do Banco Central (2000–2024).",
+            "IMPACT": "Combina engenharia de variáveis PEARLS, validação temporal out-of-time e explicabilidade via SHAP (XAI) para monitoramento prudencial."
         },
         "P3": {
             "TITLE": "Bacen IF.data AutoScraper & Data Manager",
-            "SHORT_DESC": "Pipeline ETL de ponta a ponta para o IF.data do Banco Central do Brasil, com Selenium, Polars e DuckDB.",
-            "IMPACT": "O processamento OLAP confiável e totalmente automatizado substituiu dias de trabalho manual com relatórios e acelerou o BI e a análise financeira."
+            "SHORT_DESC": "Pipeline ETL/ELT ponta a ponta (pacote publicado no PyPI) que automatiza extração, limpeza, validação de schema e carga dos relatórios trimestrais do Portal IF.data do Banco Central.",
+            "IMPACT": "Entrega banco OLAP em DuckDB e modelos dimensionais Star Schema em dbt prontos para BI, eliminando rotinas manuais sobre dados regulatórios."
         },
         "P4": {
-            "TITLE": "PySGS SDK",
-            "SHORT_DESC": "Wrapper oficial em Python para o Sistema Gerenciador de Séries Temporais do Banco Central.",
-            "IMPACT": "A ferramenta de código aberto facilita o acesso da comunidade brasileira de ciência de dados a mais de 20.000 indicadores econômicos."
+            "TITLE": "Margem Eleitoral",
+            "SHORT_DESC": "Aplicação interativa em produção para Data Storytelling e auditoria estatística de pesquisas eleitorais registradas no TSE.",
+            "IMPACT": "Combina agregador dinâmico com decaimento exponencial, decomposição de Total Survey Error e análise de viés direcional de institutos (house effects)."
         },
         "P5": {
-            "TITLE": "PyFundamentus API",
-            "SHORT_DESC": "API de alto desempenho para consultar dados fundamentalistas da B3.",
-            "IMPACT": "A API facilitou o acesso de milhares de usuários a avaliações financeiras e ajudou a embasar estratégias de investimento em dados."
+            "TITLE": "Python Fundamentus (pyFundamentus)",
+            "SHORT_DESC": "Biblioteca open source em Python publicada no PyPI para extração e estruturação de indicadores fundamentalistas, múltiplos de valuation e demonstrativos financeiros de empresas listadas na B3.",
+            "IMPACT": "Inclui cache de requisições e suíte de testes automatizados (16 estrelas e 5 forks no GitHub), facilitando análises quantitativas em Python."
         },
         "P6": {
-            "TITLE": "Economic Intelligence Suite",
-            "SHORT_DESC": "Modelos preditivos para indicadores macroeconômicos brasileiros, como o PIB e a Selic.",
-            "IMPACT": "Os modelos ARIMA e de aprendizado de máquina preveem tendências econômicas com alta precisão. As previsões apoiam o planejamento estratégico."
+            "TITLE": "PySGS SDK",
+            "SHORT_DESC": "Wrapper em Python publicado no PyPI para o Sistema Gerenciador de Séries Temporais (SGS) do Banco Central.",
+            "IMPACT": "Facilita o acesso da comunidade brasileira de ciência de dados a mais de 20.000 séries e indicadores econômicos."
         }
     },
     "BLOG": {
