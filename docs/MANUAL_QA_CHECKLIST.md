@@ -1,13 +1,13 @@
-# Manual QA Checklist 🧪
+# Manual QA Checklist
 
 > **Projeto:** Portfolio - Alexsander Lopes Camargos  
-> **Versão:** v1.0 - Angular Rewrite  
+> **Versão:** v1.0 - Angular SPA & Blog Editorial  
 > **Data de Verificação:** ________________  
 > **Testador:** ________________
 
 ---
 
-## 📋 Instruções
+## Instruções
 
 Este checklist complementa os testes E2E automatizados com verificações visuais e de experiência do usuário que requerem julgamento humano.
 
@@ -20,17 +20,17 @@ Este checklist complementa os testes E2E automatizados com verificações visuai
 
 ---
 
-## 1. 🎨 Visual & Design
+## 1. Visual & Design
 
 ### 1.1 Hero Section
 
 | # | Verificação | Status | Observações |
 |---|-------------|--------|-------------|
-| 1.1.1 | Animação de digitação do código Python está fluida e sem travamentos | | |
-| 1.1.2 | Gradiente do título "Strategic Decisions" está visualmente agradável | | |
-| 1.1.3 | Botões "View Work" e "View CV" têm hover effect suave | | |
-| 1.1.4 | Simulação do IDE (window com bolinhas coloridas) está bem alinhada | | |
-| 1.1.5 | Espaçamento entre elementos está equilibrado em desktop | | |
+| 1.1.1 | Tipografia do `h1` exibe primeira linha em peso 300 e segunda em peso 800 com ponto de destaque | | |
+| 1.1.2 | Em paisagem `>= 1024px`, retrato WebP do hero encosta nas bordas esquerda e inferior sem sobrepor o título | | |
+| 1.1.3 | Em modo retrato ou `< 1024px`, retrato do hero fica oculto e ação primária permanece acima da dobra | | |
+| 1.1.4 | Botões "View Work"/"Ver Projetos" (`#projects`) e "View CV"/"Ver currículo" (`https://alcamargos.com/curriculo/`) respondem corretamente e têm contraste adequado | | |
+| 1.1.5 | Espaçamento e elementos decorativos (marcas `+` e seta) permanecem equilibrados entre EN e PT nos dois temas | | |
 
 ### 1.2 Typography & Readability
 
@@ -53,16 +53,16 @@ Este checklist complementa os testes E2E automatizados com verificações visuai
 
 ---
 
-## 2. 🖼️ Images & Media
+## 2. Images & Media
 
-### 2.1 Profile Photo
+### 2.1 Retrato e Imagens
 
 | # | Verificação | Status | Observações |
 |---|-------------|--------|-------------|
-| 2.1.1 | Foto de perfil carrega completamente | | |
-| 2.1.2 | Efeito grayscale → colorido no hover funciona suavemente | | |
-| 2.1.3 | Qualidade da imagem é adequada (sem pixelização) | | |
-| 2.1.4 | Proporção da imagem está correta (não distorcida) | | |
+| 2.1.1 | Apenas um retrato é exibido por layout (`hero-portrait-*.webp` em paisagem `>= 1024px` vs. `sobre.webp`/`sobre.png` na seção Sobre nos demais casos) | | |
+| 2.1.2 | Variante WebP carrega corretamente com fallback PNG íntegro | | |
+| 2.1.3 | Qualidade das imagens é adequada (sem pixelização) | | |
+| 2.1.4 | Proporção das imagens está correta (sem distorção) e `sobre.webp` fica à direita da biografia em `>= 768px` e abaixo em telas menores | | |
 
 ### 2.2 Project Cards
 
@@ -75,7 +75,7 @@ Este checklist complementa os testes E2E automatizados com verificações visuai
 
 ---
 
-## 3. 🌐 Internationalization (i18n)
+## 3. Internationalization (i18n)
 
 ### 3.1 English Version
 
@@ -96,7 +96,7 @@ Este checklist complementa os testes E2E automatizados com verificações visuai
 
 ---
 
-## 4. 📱 Responsive Design
+## 4. Responsive Design
 
 ### 4.1 Mobile (iPhone X / 375px)
 
@@ -127,7 +127,7 @@ Este checklist complementa os testes E2E automatizados com verificações visuai
 
 ---
 
-## 5. ⚡ Performance & UX
+## 5. Performance & UX
 
 ### 5.1 Loading Experience
 
@@ -149,7 +149,7 @@ Este checklist complementa os testes E2E automatizados com verificações visuai
 
 ---
 
-## 6. 🔗 Links & CTAs
+## 6. Links & CTAs
 
 ### 6.1 Social Links
 
@@ -163,12 +163,12 @@ Este checklist complementa os testes E2E automatizados com verificações visuai
 
 | # | Verificação | Status | Observações |
 |---|-------------|--------|-------------|
-| 6.2.1 | Links de "View Project" funcionam | | |
-| 6.2.2 | Links de "Source Code" levam ao repositório correto | | |
+| 6.2.1 | Links de "GitHub" levam ao repositório correto em nova aba | | |
+| 6.2.2 | Links de "Live Demo" (PyPI) abrem o pacote correto quando configurados | | |
 
 ---
 
-## 7. ♿ Accessibility (Manual)
+## 7. Accessibility (Manual)
 
 ### 7.1 Keyboard Navigation
 
@@ -176,31 +176,45 @@ Este checklist complementa os testes E2E automatizados com verificações visuai
 |---|-------------|--------|-------------|
 | 7.1.1 | Tab navega logicamente pelos elementos | | |
 | 7.1.2 | Focus ring é visível em todos os elementos interativos | | |
-| 7.1.3 | Skip links funcionam (se implementados) | | |
-| 7.1.4 | Modal/menu pode ser fechado com ESC | | |
+| 7.1.3 | Skip link traduzido aparece no primeiro `Tab` e `Enter` move o foco para `<main>` | | |
+| 7.1.4 | Menu móvel fecha com `Escape` devolvendo o foco ao botão de abrir menu | | |
 
 ### 7.2 Screen Reader
 
 | # | Verificação | Status | Observações |
 |---|-------------|--------|-------------|
 | 7.2.1 | Imagens têm alt text descritivo | | |
-| 7.2.2 | ARIA labels nos botões são claros | | |
+| 7.2.2 | ARIA labels e estados (`aria-pressed`, `aria-expanded`) nos controles traduzem corretamente | | |
 | 7.2.3 | Hierarquia de headings faz sentido (h1→h2→h3) | | |
 
 ---
 
-## 8. 🐛 Edge Cases
+## 8. Blog (/blog e /blog/:slug)
 
 | # | Verificação | Status | Observações |
 |---|-------------|--------|-------------|
-| 8.1 | Página funciona com JavaScript desabilitado (fallback) | | |
-| 8.2 | Comportamento com zoom 200% | | |
-| 8.3 | Comportamento com ad-blocker ativo | | |
-| 8.4 | Modo de leitura do browser funciona | | |
+| 8.1 | Carrossel de destaques pagina em blocos de 3, atualiza `?featured=` (limpo na página 1) e preserva foco nos limites | | |
+| 8.2 | Contador de destaques e rótulos de interface alternam corretamente entre PT e EN (datas em `pt-BR` / `en-US`) | | |
+| 8.3 | Listagem tabular exibe data abreviada, título, resumo e tags com contraste adequado nos dois temas | | |
+| 8.4 | Markdown renderiza blocos de código (Prism com numeração de linhas) e fórmulas KaTeX inline e em bloco | | |
+| 8.5 | Fórmulas largas mantêm rolagem horizontal própria sem vazar a largura da página e recebem foco via teclado | | |
+| 8.6 | Título, resumo e corpo do artigo mantêm `lang="pt-BR"`, com título da aba atualizado na rota | | |
+| 8.7 | Falha no carregamento de `articles.json` exibe alerta traduzido com botão funcional para tentar novamente | | |
 
 ---
 
-## 📝 Notas Gerais
+## 9. Edge Cases
+
+| # | Verificação | Status | Observações |
+|---|-------------|--------|-------------|
+| 9.1 | Página funciona com JavaScript desabilitado (fallback) | | |
+| 9.2 | Comportamento com zoom 200% | | |
+| 9.3 | Comportamento com ad-blocker ativo | | |
+| 9.4 | Modo de leitura do browser funciona | | |
+
+---
+
+## Notas Gerais
 
 ### Problemas Encontrados
 
@@ -220,7 +234,7 @@ _Ideias para melhorar a experiência:_
 
 ---
 
-## ✅ Aprovação Final
+## Aprovação Final
 
 | Aspecto | Aprovado | Comentários |
 |---------|----------|-------------|

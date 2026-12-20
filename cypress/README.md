@@ -1,20 +1,21 @@
-# Cypress E2E Tests 🧪
+# Cypress E2E Tests
 
 Testes End-to-End automatizados para o Portfolio usando [Cypress](https://cypress.io).
 
-## 📁 Estrutura
+## Estrutura
 
 ```
 cypress/
 ├── e2e/
-│   └── spec.cy.ts       # Suite principal de testes E2E
+│   ├── spec.cy.ts            # Home, navegação, tema, i18n, hero editorial, mobile, links e performance (43 testes)
+│   ├── blog.cy.ts            # Listagem, destaques, idioma, KaTeX, leitura de artigo e erro no catálogo (9 testes)
+│   └── accessibility.cy.ts   # Skip-link, foco com Escape, paginação ?featured= e idioma editorial (4 testes)
 ├── support/
-│   └── e2e.ts           # Configurações globais e comandos customizados
-├── fixtures/            # Dados de teste (se necessário)
-└── tsconfig.json        # Configuração TypeScript para Cypress
+│   └── e2e.ts                # Configurações globais e comandos customizados
+└── tsconfig.json             # Configuração TypeScript para Cypress
 ```
 
-## 🚀 Comandos
+## Comandos
 
 ### Pré-requisito
 
@@ -46,9 +47,9 @@ npm run e2e
 npm run e2e:headless
 ```
 
-## 🧩 Cobertura de Testes
+## Cobertura de Testes
 
-A suite atual cobre:
+As três suítes somam 56 testes cobrindo:
 
 ### Smoke Tests
 
@@ -78,10 +79,18 @@ A suite atual cobre:
 
 ### Elementos Críticos
 
-- [x] Foto de perfil visível e não quebrada
+- [x] Retratos responsivos visíveis no layout correspondente sem quebras
 - [x] Cards de projeto renderizados (count > 0)
 - [x] Cards de educação presentes
 - [x] Seção de skills com categorias
+
+### Hero Editorial
+
+- [x] Único `h1` com ponto de destaque e ícones decorativos com `aria-hidden="true"`
+- [x] Retrato WebP (`hero-portrait-560.webp` ou `hero-portrait-832.webp`) com `fetchpriority="high"` encostado às bordas esquerda e inferior em paisagem `>= 1024px`
+- [x] Retrato `sobre.webp` exibido exclusivamente na seção Sobre em modo retrato ou abaixo de `1024px`, com ação primária acima da dobra
+- [x] Controles do cabeçalho e seletores de idioma visíveis com alvo mínimo de 24 × 24 px em `320px`
+- [x] CTAs `#projects` e `https://alcamargos.com/curriculo/` traduzidos em EN e PT
 
 ### Mobile Menu (iPhone X)
 
@@ -109,9 +118,26 @@ A suite atual cobre:
 - [x] Seções carregam em tempo razoável
 - [x] Nenhuma imagem quebrada
 
-## ➕ Adicionando Novos Testes
+### Módulo de Blog (`cypress/e2e/blog.cy.ts`)
 
-1. Edite `cypress/e2e/spec.cy.ts`
+- [x] Carregamento da página `/blog`, seção de destaques com contador acessível e listagem tabular (`aor-index-row`)
+- [x] Paginação dos destaques quando há mais de 3 artigos
+- [x] Troca de rótulos, contadores e datas ao alternar entre PT e EN
+- [x] Renderização de fórmulas KaTeX em linha e em bloco, com rolagem horizontal confinada e `tabIndex="0"` em fórmulas largas
+- [x] Abertura de artigo (`/blog/:slug`) em Markdown e retorno para `/blog`
+- [x] Integração de navegação com o header global
+- [x] Mensagem de erro traduzida e recuperação dos artigos ao tentar novamente após falha HTTP no catálogo
+
+### Navegação Acessível (`cypress/e2e/accessibility.cy.ts`)
+
+- [x] Atalho de teclado (`skip-link`) no primeiro `Tab` movendo foco para `<main>`
+- [x] Controles traduzidos com `aria-pressed`/`aria-expanded` e restauração de foco ao fechar menu móvel com `Escape`
+- [x] Paginação de destaques sincronizada via query param `?featured=`, preservação de foco nos limites e navegação pelo histórico
+- [x] Identificação de idioma editorial (`lang="pt-BR"`) e título da aba na rota do artigo
+
+## Adicionando Novos Testes
+
+1. Edite uma suíte existente em `cypress/e2e/` (`spec.cy.ts`, `blog.cy.ts` ou `accessibility.cy.ts`) ou crie um novo arquivo `*.cy.ts`
 2. Adicione testes dentro de um `describe()` existente ou crie um novo
 3. Use `cy.get()`, `cy.contains()`, `cy.click()` para interações
 4. Use `.should()` para asserções
@@ -131,7 +157,7 @@ it('should navigate to new section', () => {
 });
 ```
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Testes falhando com timeout
 
@@ -158,18 +184,18 @@ Use selectores mais específicos:
 cy.get('button').click();
 
 // ✅ Específico
-cy.get('button[aria-label="Toggle Theme"]').click();
+cy.get('button[data-theme-toggle]').click();
 cy.contains('button', 'PT').click();
 ```
 
-## 📸 Screenshots & Videos
+## Screenshots & Videos
 
 - **Screenshots de falha:** `cypress/screenshots/` (auto-gerados)
 - **Videos de execução:** `cypress/videos/` (modo headless)
 
 Ambos são ignorados pelo git (ver `.gitignore`).
 
-## 📚 Recursos
+## Recursos
 
 - [Cypress Documentation](https://docs.cypress.io)
 - [Best Practices](https://docs.cypress.io/guides/references/best-practices)
