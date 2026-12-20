@@ -20,6 +20,10 @@ test('o build fornece entradas estáticas para o blog e os artigos publicados', 
   }
 
   assert.equal(readFileSync(path.join(output, '404.html'), 'utf8'), shell);
+  for (const { slug } of articles.filter(({ published }) => published)) {
+    const markdownPath = path.join(output, 'assets/content/articles', `${slug}.md`);
+    assert.ok(existsSync(markdownPath), `Arquivo Markdown ausente no build para /blog/${slug}`);
+  }
   for (const { slug } of articles.filter(({ published }) => !published)) {
     assert.ok(!existsSync(path.join(output, 'blog', slug, 'index.html')));
   }
