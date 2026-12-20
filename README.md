@@ -28,15 +28,17 @@ The original goal was to create a platform that not only listed my work but also
 | **Language**          | TypeScript 5.9                                                |
 | **Styling**           | TailwindCSS v3.4 (Dark Mode via `class` strategy)             |
 | **Internationalization** | @ngx-translate (EN / PT-BR)                                |
-| **Testing**           | Vitest                                                        |
+| **Testing**           | Vitest, Cypress (E2E), Node Test Runner                       |
 | **Build & Deploy**    | GitHub Actions + GitHub Pages                                 |
 
 ## Key Features
 
-- **Static Editorial Blog** — AkitaOnRails-inspired layout with featured highlights carousel, tabular index, Markdown, syntax highlighting (Prism.js), and LaTeX/KaTeX math formulas
+- **Static Editorial Blog** — AkitaOnRails-inspired layout with URL-synced featured highlights (`?featured=`), tabular index, Markdown, syntax highlighting (Prism.js), and LaTeX/KaTeX math formulas
 - **Automated Dev.to Sync** — Idempotent sync pipeline consuming the Forem API with canonical URL preservation
-- **Optimized Performance** — Lazy Loading and tree-shaking for fast load times
-- **Persistent Dark/Light Mode** — Theme preference saved in localStorage
+- **GitHub Pages Static Entries** — `postbuild` script generates `blog/index.html`, per-article entries for published posts, and `404.html`, with automated post-deploy HTTP `200` verification
+- **Accessibility** — Skip-link for keyboard navigation, focus restoration on mobile menu `Escape`, translated ARIA controls, and `lang="pt-BR"` marking on editorial article content
+- **Optimized Performance** — Lazy Loading, responsive WebP hero portrait, and tree-shaking for fast load times
+- **Persistent Dark/Light Mode** — Theme preference saved via defensive `localStorage` helpers with `color-scheme` and `theme-color` synchronization
 - **Multi-language Support (i18n)** — Full English and Portuguese translations
 - **Responsive & Mobile-First Design** — Seamless experience across all devices
 - **Modern Angular Patterns** — Signals, `@if`/`@for` control flow, and `inject()`
@@ -73,17 +75,34 @@ Open your browser at `http://localhost:4200/` — the app will auto-reload on fi
 npm run build
 ```
 
-Build artifacts are output to `./dist/alcamargos-portfolio/browser/`.
+Build artifacts are output to `./dist/alcamargos-portfolio/browser/`. The `prebuild` hook runs `scripts/generate-posts-index.js` to read `articles/*.md` and regenerate `src/assets/content/articles.json`, `angular.json` maps `articles/**/*.md` into `assets/content/articles`, and `postbuild` runs `scripts/generate-pages-entries.js` to generate static entries for `/blog`, published `/blog/<slug>` routes, and `404.html`.
+
+### Testing & Verification
+
+```bash
+# SPA unit tests (Vitest)
+npm test -- --watch=false
+
+# Validate generated GitHub Pages entries (run after npm run build)
+npm run test:pages
+
+# Node.js characterization tests for content scripts
+node --test scripts/sync-devto.test.js scripts/generate-posts-index.test.js
+
+# Cypress E2E suite (with app served locally at http://localhost:4200)
+npm run e2e:headless
+```
 
 ## Project Structure
 
 ```
+articles/                   # Authorial Markdown blog posts (mapped to assets/content/articles at build time)
 src/
 ├── app/
 │   ├── core/               # Core services, models, and singletons
 │   │   ├── models/         # TypeScript interfaces and types
-│   │   ├── services/       # Shared services (theme, translation, blog, etc.)
-│   │   └── utils/          # Date formatting and helper utilities
+│   │   ├── services/       # Shared services (theme, blog, project)
+│   │   └── utils/          # Date formatting and safe Web Storage helpers
 │   │
 │   ├── components/         # Reusable UI components (dumb/presentational)
 │   │   ├── header/         # Top navigation bar
@@ -91,14 +110,20 @@ src/
 │   │   └── project-card/   # Project showcase cards
 │   │
 │   └── pages/              # Route-level components (smart/container)
-│       ├── home/           # Main landing page
-│       └── blog/           # Editorial blog pages (index and reader)
+│       ├── home/           # Main landing page (home.ts, home.html, home.scss)
+│       └── blog/           # Editorial blog pages (index, reader, blog-locale.ts)
 │
 ├── assets/
-│   ├── content/            # Markdown articles and generated articles.json
-│   └── i18n/               # Translation files (en.json, pt.json)
+│   ├── content/            # Generated articles.json catalog
+│   ├── i18n/               # Translation files (en.json, pt.json)
+│   └── images/             # Hero portrait (WebP variants + PNG) and About photos
 │
-└── styles.scss             # Global styles, Prism, KaTeX, and Tailwind imports
+└── styles.scss             # Global styles, Tailwind imports, CSS theme tokens, skip-link, and KaTeX display overflow
+
+scripts/                    # Node.js content indexing, Pages entry generation, Dev.to sync, and tests
+cypress/                    # E2E test suites (spec.cy.ts, blog.cy.ts, accessibility.cy.ts)
+docs/                       # Living specifications, backlog, decisions, and manual QA checklist
+angular.json                # Build configuration including Prism.js and KaTeX CSS/JS bundles
 ```
 
 ## Contact
@@ -113,7 +138,8 @@ I'm always looking to grow and connect with like-minded professionals. Feel free
 
 | Color               | Hex                                                                |
 |---------------------|:------------------------------------------------------------------:|
-| Slate 950 (Dark BG) | ![#020617](https://placehold.co/10x10/020617/020617.png) `#020617` |
+| Slate 950 (Dark Body / `theme-color`) | ![#020617](https://placehold.co/10x10/020617/020617.png) `#020617` |
+| Dark Hero BG (`--bg-primary`) | ![#0b1120](https://placehold.co/10x10/0b1120/0b1120.png) `#0b1120` |
 | Slate 900 (Primary) | ![#0f172a](https://placehold.co/10x10/0f172a/0f172a.png) `#0f172a` |
 | Slate 800 (Surface) | ![#1e293b](https://placehold.co/10x10/1e293b/1e293b.png) `#1e293b` |
 | Slate 400 (Muted)   | ![#94a3b8](https://placehold.co/10x10/94a3b8/94a3b8.png) `#94a3b8` |
