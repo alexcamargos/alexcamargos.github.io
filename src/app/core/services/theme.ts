@@ -30,6 +30,8 @@ export class ThemeService {
     this.document.documentElement.classList.toggle('dark', isDark);
     const themeColor = this.document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (themeColor) themeColor.content = isDark ? '#020617' : '#f8fafc';
+    const favicon = this.document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
+    if (favicon) favicon.setAttribute('href', isDark ? 'favicon-dark.svg' : 'favicon-light.svg');
     safeSetStorageItem('theme', isDark ? 'dark' : 'light');
   }
 }
