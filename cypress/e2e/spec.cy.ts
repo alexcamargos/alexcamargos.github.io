@@ -1,6 +1,6 @@
 /**
  * Portfolio E2E Tests
- * Alexsander Lopes Camargos | Data Analysis & Business Intelligence
+ * Alexsander Lopes Camargos | Data Scientist · Data Engineering & BI
  *
  * Comprehensive E2E test suite covering:
  * - Smoke Tests (loading, title, favicon)
@@ -36,7 +36,7 @@ describe('Portfolio SPA - E2E Tests', () => {
 
         it('should have the correct page title', () => {
             cy.title().should('include', 'Alexsander Lopes Camargos');
-            cy.title().should('include', 'Data Analysis');
+            cy.title().should('include', 'Data Scientist');
         });
 
         it('should have a valid favicon', () => {
@@ -198,7 +198,7 @@ describe('Portfolio SPA - E2E Tests', () => {
                     .to.equal('CIENTISTA DE DADOS | ENGENHARIA DE DADOS | BUSINESS INTELLIGENCE');
             });
             cy.contains('#hero a', 'Ver Projetos').should('be.visible');
-            cy.get('#hero a[href="https://alcamargos.com/curriculo/"]:not([download])')
+            cy.get('#hero a[href="https://alcamargos.com/curriculo/?lang=pt"]:not([download])')
                 .should('be.visible')
                 .and(($link) => expect($link.text().trim()).to.equal('Ver currículo'));
         });
@@ -214,7 +214,7 @@ describe('Portfolio SPA - E2E Tests', () => {
                     .to.equal('DATA SCIENTIST | DATA ENGINEERING | BUSINESS INTELLIGENCE');
             });
             cy.contains('#hero a', 'View Work').should('be.visible');
-            cy.get('#hero a[href="https://alcamargos.com/curriculo/"]:not([download])')
+            cy.get('#hero a[href="https://alcamargos.com/curriculo/?lang=en"]:not([download])')
                 .should('be.visible')
                 .and(($link) => expect($link.text().trim()).to.equal('View CV'));
         });
