@@ -3,14 +3,16 @@
     <div class="container mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
 
         <!-- Logo / Brand -->
-        <a routerLink="/" fragment="hero" class="flex items-center gap-1.5 sm:gap-2 group shrink-0"
+        <a routerLink="/" fragment="hero" class="flex items-center gap-1.5 sm:gap-2.5 group shrink-0"
             (click)="closeMobileMenu()">
             <div
-                class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 bg-slate-900 dark:bg-white rounded-lg flex items-center justify-center text-white dark:text-slate-900 transition-colors">
-                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+                class="relative w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-[7px] bg-slate-900 dark:bg-white border-[1.5px] border-slate-700 dark:border-slate-200 transition-colors">
+                <span class="absolute inset-[30.36%_16.67%] block" aria-hidden="true">
+                    <img src="assets/brand/alc-monogram-light.svg" alt="" aria-hidden="true"
+                        class="block dark:hidden size-full" />
+                    <img src="assets/brand/alc-monogram-dark.svg" alt="" aria-hidden="true"
+                        class="hidden dark:block size-full" />
+                </span>
             </div>
             <span
                 class="text-sm sm:text-base lg:text-xl font-bold tracking-tight whitespace-nowrap text-slate-800 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
