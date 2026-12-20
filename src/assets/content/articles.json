@@ -1,5 +1,47 @@
 [
   {
+    "slug": "learnability-aprendizado-continuo-infraestrutura-carreira",
+    "title": "Learnability: por que aprender virou infraestrutura de carreira",
+    "description": "Por que o lifelong learning deixou de ser diferencial e como manter relevância em um mercado em mudança contínua.",
+    "date": "2026-12-19",
+    "published": true,
+    "featured": false,
+    "tags": [
+      "carreira",
+      "learnability",
+      "lifelong-learning",
+      "produtividade"
+    ],
+    "canonical_url": "https://alcamargos.com/blog/learnability-aprendizado-continuo-infraestrutura-carreira",
+    "devto_id": null,
+    "series": null,
+    "cover_image": null,
+    "readingTime": 2,
+    "contentPath": "assets/content/articles/learnability-aprendizado-continuo-infraestrutura-carreira.md",
+    "excerpt": "Por que o lifelong learning deixou de ser diferencial e como manter relevância em um mercado em mudança contínua."
+  },
+  {
+    "slug": "obsidian-zettelkasten-repertorio-sonke-ahrens",
+    "title": "Obsidian e Zettelkasten: do consumo de informação ao repertório",
+    "description": "Como aplicar o método Zettelkasten de Sönke Ahrens em notas Markdown no Obsidian para transformar leitura em escrita.",
+    "date": "2026-12-19",
+    "published": true,
+    "featured": true,
+    "tags": [
+      "obsidian",
+      "zettelkasten",
+      "pkm",
+      "markdown"
+    ],
+    "canonical_url": "https://alcamargos.com/blog/obsidian-zettelkasten-repertorio-sonke-ahrens",
+    "devto_id": null,
+    "series": null,
+    "cover_image": null,
+    "readingTime": 6,
+    "contentPath": "assets/content/articles/obsidian-zettelkasten-repertorio-sonke-ahrens.md",
+    "excerpt": "Como aplicar o método Zettelkasten de Sönke Ahrens em notas Markdown no Obsidian para transformar leitura em escrita."
+  },
+  {
     "slug": "arquitetura-dados-medallion-duckdb",
     "title": "Arquitetura Medallion com DuckDB e Parquet em pipelines locais",
     "description": "Como organizar as camadas Bronze, Silver e Gold em um ambiente analítico compacto com DuckDB e arquivos Parquet.",
