@@ -4,7 +4,7 @@ import { HomeComponent } from './pages/home/home';
 export const routes: Routes = [
   {
     path: '',
-    title: 'Alexsander Lopes Camargos | Data Analysis & Business Intelligence',
+    title: 'Alexsander Lopes Camargos | Data Scientist · Data Engineering & BI',
     component: HomeComponent
   },
   {
