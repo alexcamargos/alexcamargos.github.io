@@ -52,4 +52,23 @@ describe('HeaderComponent', () => {
     );
     expect(blogLinks.length).toBeGreaterThanOrEqual(1);
   });
+
+  it('deve renderizar o monograma ALC nos temas claro e escuro no lugar do icone de terminal', () => {
+    fixture.detectChanges();
+    const brandLink = fixture.nativeElement.querySelector('a[routerLink="/"][fragment="hero"]') as HTMLAnchorElement;
+    expect(brandLink).not.toBeNull();
+
+    const lightImg = brandLink.querySelector('img[src="assets/brand/alc-monogram-light.svg"]');
+    const darkImg = brandLink.querySelector('img[src="assets/brand/alc-monogram-dark.svg"]');
+
+    expect(lightImg).not.toBeNull();
+    expect(lightImg?.getAttribute('alt')).toBe('');
+    expect(lightImg?.getAttribute('aria-hidden')).toBe('true');
+
+    expect(darkImg).not.toBeNull();
+    expect(darkImg?.getAttribute('alt')).toBe('');
+    expect(darkImg?.getAttribute('aria-hidden')).toBe('true');
+
+    expect(brandLink.querySelector('svg')).toBeNull();
+  });
 });

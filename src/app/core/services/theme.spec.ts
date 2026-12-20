@@ -47,4 +47,24 @@ describe('ThemeService', () => {
       themeColor.remove();
     }
   });
+
+  it('should update the SVG favicon href together with the theme', () => {
+    const favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/svg+xml';
+    favicon.setAttribute('href', 'favicon.svg');
+    document.head.append(favicon);
+
+    try {
+      service.darkModeSignal.set(true);
+      TestBed.flushEffects();
+      expect(favicon.getAttribute('href')).toBe('favicon-dark.svg');
+
+      service.darkModeSignal.set(false);
+      TestBed.flushEffects();
+      expect(favicon.getAttribute('href')).toBe('favicon-light.svg');
+    } finally {
+      favicon.remove();
+    }
+  });
 });
