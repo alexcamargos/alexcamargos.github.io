@@ -40,22 +40,25 @@ describe('Portfolio SPA - E2E Tests', () => {
         });
 
         it('should have a valid favicon', () => {
-            // Check that the favicon link exists in the head
+            // Check that the SVG favicon link exists in the head
             cy.document().then((doc) => {
-                const favicon = doc.querySelector('link[rel="icon"]');
+                const favicon = doc.querySelector('link[rel="icon"][type="image/svg+xml"]');
                 expect(favicon).to.not.be.null;
 
                 const href = favicon?.getAttribute('href');
                 expect(href).to.include('favicon');
+                expect(href).to.include('.svg');
             });
 
-            // Verify favicon is accessible (returns 200)
-            cy.request({
-                url: '/favicon.jpg',
-                failOnStatusCode: false,
-            }).then((response) => {
-                expect(response.status).to.be.oneOf([200, 304]);
-            });
+            // Verify all SVG favicon variants are accessible (return 200/304)
+            for (const url of ['/favicon.svg', '/favicon-light.svg', '/favicon-dark.svg']) {
+                cy.request({
+                    url,
+                    failOnStatusCode: false,
+                }).then((response) => {
+                    expect(response.status).to.be.oneOf([200, 304]);
+                });
+            }
         });
 
         it('should render the header component', () => {
@@ -182,6 +185,26 @@ describe('Portfolio SPA - E2E Tests', () => {
 
             // In dark mode, sun icon should be visible (hidden.dark:block), moon icon hidden
             cy.get('button[data-theme-toggle] svg.hidden.dark\\:block').should('be.visible');
+        });
+
+        it('should switch header monogram and SVG favicon when toggling theme', () => {
+            cy.get('html').then(($html) => {
+                if ($html.hasClass('dark')) {
+                    cy.get('button[data-theme-toggle]').click();
+                }
+            });
+
+            cy.get('html').should('not.have.class', 'dark');
+            cy.get('header a[fragment="hero"] img[src="assets/brand/alc-monogram-light.svg"]').should('be.visible');
+            cy.get('header a[fragment="hero"] img[src="assets/brand/alc-monogram-dark.svg"]').should('not.be.visible');
+            cy.get('link[rel="icon"][type="image/svg+xml"]').should('have.attr', 'href', 'favicon-light.svg');
+
+            cy.get('button[data-theme-toggle]').click();
+
+            cy.get('html').should('have.class', 'dark');
+            cy.get('header a[fragment="hero"] img[src="assets/brand/alc-monogram-dark.svg"]').should('be.visible');
+            cy.get('header a[fragment="hero"] img[src="assets/brand/alc-monogram-light.svg"]').should('not.be.visible');
+            cy.get('link[rel="icon"][type="image/svg+xml"]').should('have.attr', 'href', 'favicon-dark.svg');
         });
     });
 
