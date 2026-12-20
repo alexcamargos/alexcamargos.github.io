@@ -197,6 +197,8 @@ describe('Portfolio SPA - E2E Tests', () => {
             cy.get('html').should('not.have.class', 'dark');
             cy.get('header a[fragment="hero"] img[src="assets/brand/alc-monogram-light.svg"]').should('be.visible');
             cy.get('header a[fragment="hero"] img[src="assets/brand/alc-monogram-dark.svg"]').should('not.be.visible');
+            cy.get('footer img[src="assets/brand/alc-monogram-light.svg"]').should('be.visible');
+            cy.get('footer img[src="assets/brand/alc-monogram-dark.svg"]').should('not.be.visible');
             cy.get('link[rel="icon"][type="image/svg+xml"]').should('have.attr', 'href', 'favicon-light.svg');
 
             cy.get('button[data-theme-toggle]').click();
@@ -204,6 +206,8 @@ describe('Portfolio SPA - E2E Tests', () => {
             cy.get('html').should('have.class', 'dark');
             cy.get('header a[fragment="hero"] img[src="assets/brand/alc-monogram-dark.svg"]').should('be.visible');
             cy.get('header a[fragment="hero"] img[src="assets/brand/alc-monogram-light.svg"]').should('not.be.visible');
+            cy.get('footer img[src="assets/brand/alc-monogram-dark.svg"]').should('be.visible');
+            cy.get('footer img[src="assets/brand/alc-monogram-light.svg"]').should('not.be.visible');
             cy.get('link[rel="icon"][type="image/svg+xml"]').should('have.attr', 'href', 'favicon-dark.svg');
         });
     });
@@ -486,6 +490,18 @@ describe('Portfolio SPA - E2E Tests', () => {
             cy.get('footer a[aria-label="Email"]')
                 .should('have.attr', 'href')
                 .and('include', 'mailto:');
+        });
+
+        it('should have Resume link following active language in footer', () => {
+            cy.scrollTo('bottom');
+            cy.get('footer a[href*="alcamargos.com/curriculo/"]')
+                .should('have.attr', 'href', 'https://alcamargos.com/curriculo/?lang=en')
+                .and('have.attr', 'target', '_blank');
+
+            cy.contains('header button', /^PT$/).click();
+            cy.get('footer a[href*="alcamargos.com/curriculo/"]')
+                .should('have.attr', 'href', 'https://alcamargos.com/curriculo/?lang=pt')
+                .and('contain.text', 'Currículo');
         });
 
         it('header GitHub link (if exists) should open in new tab', () => {
