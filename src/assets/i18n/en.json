@@ -19,7 +19,8 @@
         "PORTRAIT_ALT": "Black-and-white portrait of Alexsander Lopes Camargos looking to the right"
     },
     "FOOTER": {
-        "BUILT_WITH": "Designed and built by"
+        "BUILT_WITH": "Designed and built by",
+        "RESUME": "Resume"
     },
     "SKILLS": {
         "TITLE": "Technical Skills",

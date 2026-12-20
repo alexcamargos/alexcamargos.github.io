@@ -19,7 +19,8 @@
         "PORTRAIT_ALT": "Retrato em preto e branco de Alexsander Lopes Camargos olhando para a direita"
     },
     "FOOTER": {
-        "BUILT_WITH": "Design e Desenvolvimento por"
+        "BUILT_WITH": "Design e Desenvolvimento por",
+        "RESUME": "Currículo"
     },
     "SKILLS": {
         "TITLE": "Competências técnicas",
